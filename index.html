@@ -102,6 +102,11 @@ a{color:var(--acc)}
 .sres{display:grid;gap:6px;margin-top:8px}
 .sres button{display:flex;align-items:center;gap:10px;text-align:start;background:var(--card);border:1.5px solid var(--line);padding:6px 12px}
 .flag{font-size:22px;line-height:1}
+.rmap{background:var(--sea);border-radius:14px;overflow:hidden}
+.rmap svg{display:block;width:100%;height:auto}
+.rmap path{fill:var(--land);stroke:var(--bg);stroke-width:.8;cursor:pointer}
+.rmap path.v{fill:var(--vis)}
+.rmap .rdots circle{fill:#e4572e;stroke:#fff;stroke-width:1.2;pointer-events:none}
 
 /* viajes */
 .trip{display:flex;width:100%;gap:14px;align-items:center;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
@@ -186,7 +191,7 @@ es:{heroSub:'Viajes en grupo: el mapa de todo lo que habéis recorrido, lo que o
  loading:'Cargando…',slow:'Está tardando más de lo normal. Revisa la conexión.',notMember:'No perteneces a este grupo. Pide el código y únete desde el inicio.',goHome:'Ir al inicio',connErr:'Problema de conexión',noGroup:'Este grupo ya no existe.',you:' (tú)',
  tMap:'Mapa',tTrips:'Viajes',visited:'Visitados',pending:'Pendientes',ofWorld:'del mundo',countries:'países',legendV:'Hemos ido',legendP:'Queremos ir',mapLoading:'Cargando el mapa…',mapErr:'No se pudo cargar el mapa. Revisa la conexión.',
  findCountry:'Buscar un país…',noVisited:'Aún no habéis marcado ningún país. Toca uno en el mapa.',noPending:'Nada pendiente todavía.',
- markV:'Hemos ido',markP:'Queremos ir',unmark:'Quitar',tripsThere:'Viajes aquí',markedBy:'Marcado por',placesH:'Lo que hemos visitado',addPlace:'＋ Añadir lugar',placeH:'Añadir lugar visitado',placePh:'Busca una ciudad o lugar…',yearOpt:'Año (opcional)',noteOpt:'Nota (opcional)',noPlaces:'Aún no hay lugares. Añade las ciudades o sitios que habéis visitado.',fromTrip:'viaje',choosePlace:'Elige un lugar de la lista',
+ markV:'Hemos ido',markP:'Queremos ir',unmark:'Quitar',tripsThere:'Viajes aquí',markedBy:'Marcado por',placesH:'Lo que hemos visitado',visitsH:'Nuestras visitas',addVisit:'＋ Añadir visita',visitH:'¿Cuándo fuisteis?',year:'Año',visitNotePh:'Nota (opcional): con quién, qué tal…',noVisits:'Sin visitas apuntadas.',regionsH:'Regiones visitadas',regionsCount:(a,b)=>`${a} de ${b}`,tapRegions:'Toca las regiones en las que habéis estado.',regionsLoading:'Cargando regiones…',regionsErr:'No se pudo cargar el mapa de regiones de este país.',addPlace:'＋ Añadir lugar',placeH:'Añadir lugar visitado',placePh:'Busca una ciudad o lugar…',yearOpt:'Año (opcional)',noteOpt:'Nota (opcional)',noPlaces:'Aún no hay lugares. Añade las ciudades o sitios que habéis visitado.',fromTrip:'viaje',choosePlace:'Elige un lugar de la lista',
  now:'En curso',next:'Próximos',past:'Pasados',noTrips:'Aún no hay viajes. Crea el primero con el botón de abajo.',newTrip:'＋ Nuevo viaje',inDays:n=>n===1?'mañana':`faltan ${n} días`,daysLeft:'días',dayN:(n,t)=>`día ${n} de ${t}`,ended:'terminado',
  tripH:'Nuevo viaje',editTrip:'Editar viaje',tripName:'Nombre del viaje',tripNamePh:'Ej: Roma con los de siempre',dest:'Destino',destPh:'Busca una ciudad…',from:'Desde',to:'Hasta',currency:'Moneda de los gastos',save:'Guardar',cancel:'Cancelar',close:'Cerrar',chooseDest:'Elige un destino de la lista',datesErr:'Revisa las fechas',delTrip:'Borrar viaje',sure:'¿Seguro? Pulsa otra vez',deleted:'Borrado',errSave:'No se pudo guardar',saved:'Guardado',
  tPlan:'Plan',tNear:'Cerca',tExp:'Gastos',tBook:'Reservas',tBag:'Maleta',
@@ -199,7 +204,7 @@ es:{heroSub:'Viajes en grupo: el mapa de todo lo que habéis recorrido, lo que o
  wxH:'El tiempo',copied:'Invitación copiada',codeT:c=>'Código: '+c,invite:(n,u,c)=>`Únete a mi grupo «${n}» en Rumbo: ${u} · código ${c}`,
  choosePhoto:'Elegir foto',removePhoto:'Quitar foto',orPick:'O elige un dibujo',color:'Color',profSaved:'Perfil guardado',errPhoto:'No se pudo leer la foto',
  authErr:c=>`No se pudo iniciar sesión (${c}). Revisa la conexión y vuelve a abrir la app.`,slowConn:'Está tardando en conectar… revisa la conexión.',
- footer:'Mapas © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Tiempo: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Fronteras: Natural Earth.'},
+ footer:'Mapas © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Tiempo: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Fronteras: Natural Earth. Regiones: geoBoundaries (CC BY 4.0).'},
 en:{heroSub:'Group travel: a map of everywhere you’ve been, everywhere you want to go, and your plans.',
  installB:'Install it first:',installIOS:'tap <b>Share</b> and then <b>Add to Home Screen</b>.',installOther:'open the browser menu and choose <b>Install app</b>.',installAfter:' Then open it from the icon: on iPhone, the installed app and Safari don’t share your session.',
  yourGroups:'Your groups',whatName:'What’s your name?',namePh:'Your name or nickname',createGroup:'Create a group',groupPh:'E.g. The backpackers',create:'Create',joinCode:'Join with a code',codePh:'6-letter code',enter:'Join',yourProfile:'Your profile',edit:'Edit ›',language:'Language',
@@ -207,7 +212,7 @@ en:{heroSub:'Group travel: a map of everywhere you’ve been, everywhere you wan
  loading:'Loading…',slow:'This is taking longer than usual. Check your connection.',notMember:'You’re not in this group. Ask for the code and join from the home screen.',goHome:'Go to home',connErr:'Connection problem',noGroup:'This group no longer exists.',you:' (you)',
  tMap:'Map',tTrips:'Trips',visited:'Visited',pending:'Wishlist',ofWorld:'of the world',countries:'countries',legendV:'Been there',legendP:'Want to go',mapLoading:'Loading the map…',mapErr:'Couldn’t load the map. Check your connection.',
  findCountry:'Find a country…',noVisited:'No countries marked yet. Tap one on the map.',noPending:'Nothing on the wishlist yet.',
- markV:'Been there',markP:'Want to go',unmark:'Remove',tripsThere:'Trips here',markedBy:'Marked by',placesH:'Places we’ve visited',addPlace:'＋ Add a place',placeH:'Add a visited place',placePh:'Search for a city or place…',yearOpt:'Year (optional)',noteOpt:'Note (optional)',noPlaces:'No places yet. Add the cities or spots you’ve visited.',fromTrip:'trip',choosePlace:'Pick a place from the list',
+ markV:'Been there',markP:'Want to go',unmark:'Remove',tripsThere:'Trips here',markedBy:'Marked by',placesH:'Places we’ve visited',visitsH:'Our visits',addVisit:'＋ Add a visit',visitH:'When did you go?',year:'Year',visitNotePh:'Note (optional): who with, how it went…',noVisits:'No visits recorded.',regionsH:'Regions visited',regionsCount:(a,b)=>`${a} of ${b}`,tapRegions:'Tap the regions you’ve been to.',regionsLoading:'Loading regions…',regionsErr:'Couldn’t load the region map for this country.',addPlace:'＋ Add a place',placeH:'Add a visited place',placePh:'Search for a city or place…',yearOpt:'Year (optional)',noteOpt:'Note (optional)',noPlaces:'No places yet. Add the cities or spots you’ve visited.',fromTrip:'trip',choosePlace:'Pick a place from the list',
  now:'Happening now',next:'Upcoming',past:'Past',noTrips:'No trips yet. Create the first one with the button below.',newTrip:'＋ New trip',inDays:n=>n===1?'tomorrow':`in ${n} days`,daysLeft:'days',dayN:(n,t)=>`day ${n} of ${t}`,ended:'finished',
  tripH:'New trip',editTrip:'Edit trip',tripName:'Trip name',tripNamePh:'E.g. Rome with the usual crew',dest:'Destination',destPh:'Search for a city…',from:'From',to:'To',currency:'Currency for expenses',save:'Save',cancel:'Cancel',close:'Close',chooseDest:'Pick a destination from the list',datesErr:'Check the dates',delTrip:'Delete trip',sure:'Sure? Tap again',deleted:'Deleted',errSave:'Couldn’t save',saved:'Saved',
  tPlan:'Plan',tNear:'Nearby',tExp:'Expenses',tBook:'Bookings',tBag:'Packing',
@@ -220,7 +225,7 @@ en:{heroSub:'Group travel: a map of everywhere you’ve been, everywhere you wan
  wxH:'Weather',copied:'Invite copied',codeT:c=>'Code: '+c,invite:(n,u,c)=>`Join my group “${n}” on Rumbo: ${u} · code ${c}`,
  choosePhoto:'Choose photo',removePhoto:'Remove photo',orPick:'Or pick a drawing',color:'Colour',profSaved:'Profile saved',errPhoto:'Couldn’t read the photo',
  authErr:c=>`Couldn’t sign in (${c}). Check your connection and reopen the app.`,slowConn:'Taking a while to connect… check your connection.',
- footer:'Maps © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Weather: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Borders: Natural Earth.'},
+ footer:'Maps © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Weather: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Borders: Natural Earth. Regiones: geoBoundaries (CC BY 4.0).'},
 eu:{heroSub:'Bidaiak taldean: ibilitako guztiaren mapa, falta zaizuena eta zuen planak.',
  installB:'Instalatu lehenik:',installIOS:'sakatu <b>Partekatu</b> eta gero <b>Gehitu hasierako pantailan</b>.',installOther:'ireki nabigatzailearen menua eta aukeratu <b>Instalatu aplikazioa</b>.',installAfter:' Gero, ireki ikonotik: iPhonen, instalatutako aplikazioak eta Safarik ez dute saioa partekatzen.',
  yourGroups:'Zure taldeak',whatName:'Nola duzu izena?',namePh:'Zure izena edo ezizena',createGroup:'Sortu talde bat',groupPh:'Adib.: Motxiladunak',create:'Sortu',joinCode:'Batu kode batekin',codePh:'6 letrako kodea',enter:'Sartu',yourProfile:'Zure profila',edit:'Editatu ›',language:'Hizkuntza',
@@ -228,7 +233,7 @@ eu:{heroSub:'Bidaiak taldean: ibilitako guztiaren mapa, falta zaizuena eta zuen 
  loading:'Kargatzen…',slow:'Ohi baino gehiago ari da tardatzen. Egiaztatu konexioa.',notMember:'Ez zaude talde honetan. Eskatu kodea eta batu hasierako pantailatik.',goHome:'Joan hasierara',connErr:'Konexio-arazoa',noGroup:'Talde hau jada ez dago.',you:' (zu)',
  tMap:'Mapa',tTrips:'Bidaiak',visited:'Bisitatuak',pending:'Joateko',ofWorld:'mundutik',countries:'herrialde',legendV:'Joan gara',legendP:'Joan nahi dugu',mapLoading:'Mapa kargatzen…',mapErr:'Ezin izan da mapa kargatu. Egiaztatu konexioa.',
  findCountry:'Bilatu herrialde bat…',noVisited:'Oraindik ez duzue herrialderik markatu. Sakatu bat mapan.',noPending:'Oraindik ez dago ezer zerrendan.',
- markV:'Joan gara',markP:'Joan nahi dugu',unmark:'Kendu',tripsThere:'Hemengo bidaiak',markedBy:'Markatzailea:',placesH:'Bisitatu duguna',addPlace:'＋ Gehitu tokia',placeH:'Gehitu bisitatutako tokia',placePh:'Bilatu hiri edo toki bat…',yearOpt:'Urtea (aukerakoa)',noteOpt:'Oharra (aukerakoa)',noPlaces:'Oraindik ez dago tokirik. Gehitu bisitatu dituzuen hiriak edo tokiak.',fromTrip:'bidaia',choosePlace:'Aukeratu toki bat zerrendatik',
+ markV:'Joan gara',markP:'Joan nahi dugu',unmark:'Kendu',tripsThere:'Hemengo bidaiak',markedBy:'Markatzailea:',placesH:'Bisitatu duguna',visitsH:'Gure bisitak',addVisit:'＋ Gehitu bisita',visitH:'Noiz joan zineten?',year:'Urtea',visitNotePh:'Oharra (aukerakoa): norekin, nola joan zen…',noVisits:'Ez dago bisitarik apuntatuta.',regionsH:'Bisitatutako eskualdeak',regionsCount:(a,b)=>`${a} / ${b}`,tapRegions:'Sakatu egon zareten eskualdeak.',regionsLoading:'Eskualdeak kargatzen…',regionsErr:'Ezin izan da herrialde honetako eskualdeen mapa kargatu.',addPlace:'＋ Gehitu tokia',placeH:'Gehitu bisitatutako tokia',placePh:'Bilatu hiri edo toki bat…',yearOpt:'Urtea (aukerakoa)',noteOpt:'Oharra (aukerakoa)',noPlaces:'Oraindik ez dago tokirik. Gehitu bisitatu dituzuen hiriak edo tokiak.',fromTrip:'bidaia',choosePlace:'Aukeratu toki bat zerrendatik',
  now:'Orain',next:'Hurrengoak',past:'Iraganekoak',noTrips:'Oraindik ez dago bidaiarik. Sortu lehena beheko botoiarekin.',newTrip:'＋ Bidaia berria',inDays:n=>n===1?'bihar':`${n} egun falta`,daysLeft:'egun',dayN:(n,t)=>`${t}tik ${n}. eguna`,ended:'amaituta',
  tripH:'Bidaia berria',editTrip:'Editatu bidaia',tripName:'Bidaiaren izena',tripNamePh:'Adib.: Erroma betikoekin',dest:'Helmuga',destPh:'Bilatu hiri bat…',from:'Noiztik',to:'Noiz arte',currency:'Gastuen txanpona',save:'Gorde',cancel:'Utzi',close:'Itxi',chooseDest:'Aukeratu helmuga bat zerrendatik',datesErr:'Egiaztatu datak',delTrip:'Ezabatu bidaia',sure:'Ziur? Sakatu berriro',deleted:'Ezabatuta',errSave:'Ezin izan da gorde',saved:'Gordeta',
  tPlan:'Plana',tNear:'Inguruan',tExp:'Gastuak',tBook:'Erreserbak',tBag:'Maleta',
@@ -241,7 +246,7 @@ eu:{heroSub:'Bidaiak taldean: ibilitako guztiaren mapa, falta zaizuena eta zuen 
  wxH:'Eguraldia',copied:'Gonbidapena kopiatuta',codeT:c=>'Kodea: '+c,invite:(n,u,c)=>`Batu nire «${n}» taldera Rumbon: ${u} · kodea: ${c}`,
  choosePhoto:'Aukeratu argazkia',removePhoto:'Kendu argazkia',orPick:'Edo aukeratu marrazki bat',color:'Kolorea',profSaved:'Profila gordeta',errPhoto:'Ezin izan da argazkia irakurri',
  authErr:c=>`Ezin izan da saioa hasi (${c}). Egiaztatu konexioa eta ireki berriro aplikazioa.`,slowConn:'Konektatzeko denbora behar du… egiaztatu konexioa.',
- footer:'Mapak © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-en laguntzaileak. Eguraldia: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Mugak: Natural Earth.'}
+ footer:'Mapak © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-en laguntzaileak. Eguraldia: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Mugak: Natural Earth. Regiones: geoBoundaries (CC BY 4.0).'}
 };
 const T=()=>L[LANG];
 
@@ -266,16 +271,16 @@ const okUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u);
 const CURS=['EUR','USD','GBP','CHF','JPY','MXN','ARS','COP','CLP','PEN','BRL','MAD','TRY','THB','CZK','HUF','PLN','SEK','NOK','DKK','ISK','CAD','AUD'];
 
 let me=null,myName='',ready=false;
-let groups=[],cur=null,group=null,members={},countries={},trips={},cplaces={},unsubs=[],gtab='map',openSel=null,sheetKind=null;
+let groups=[],cur=null,group=null,members={},countries={},trips={},cplaces={},cvisits={},cregions={},unsubs=[],gtab='map',openSel=null,sheetKind=null;
 let tripId=null,trip=null,ttab='plan',tsubs=[],items={},exps={},books={},tasks={},places={};
 try{myName=localStorage.getItem('cine_name')||''}catch(e){}
 const saveName=n=>{myName=n;try{localStorage.setItem('cine_name',n)}catch(e){}};
 
 /* ---------- países ---------- */
-let NUM2A={},CN={};
+let NUM2A={},A2A3={},CN={};
 async function loadCountryNames(){
   try{
-    if(!Object.keys(NUM2A).length){const codes=await (await fetch(ISO+'codes.json')).json();codes.forEach(([a2,,num])=>NUM2A[num]=a2)}
+    if(!Object.keys(NUM2A).length){const codes=await (await fetch(ISO+'codes.json')).json();codes.forEach(([a2,a3,num])=>{NUM2A[num]=a2;A2A3[a2]=a3})}
     const j=await (await fetch(ISO+`langs/${LANG}.json`)).json();
     CN={};for(const k in j.countries){const v=j.countries[k];CN[k]=Array.isArray(v)?v[0]:v}
   }catch(e){}
@@ -397,7 +402,7 @@ function stopSubs(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];stopTrip()
 function stopTrip(){tsubs.forEach(u=>{try{u()}catch(e){}});tsubs=[];tripId=null;trip=null;items={};exps={};books={};tasks={};places={};destroyLeaflet()}
 function openGroup(id,then){
   if(cur===id){then?then():renderGroup(true);return}
-  stopSubs();cur=id;group=null;members={};countries={};trips={};cplaces={};gtab='map';mapState=null;
+  stopSubs();cur=id;group=null;members={};countries={};trips={};cplaces={};cvisits={};cregions={};gtab='map';mapState=null;
   barHeader(T().loading);$('#app').innerHTML=`<p class="empty">${T().loading}</p>`;
   const to=setTimeout(()=>{if(cur===id&&!group)$('#app').innerHTML=`<p class="empty">${T().slow}</p>`},10000);
   const err=e=>{clearTimeout(to);if(e&&e.code==='permission-denied'&&!group){$('#app').innerHTML=`<div class="empty"><p>${T().notMember}</p><button class="btn" data-home>${T().goHome}</button></div>`}else toast(T().connErr)};
@@ -405,7 +410,7 @@ function openGroup(id,then){
   const upd=()=>{if(!group||!members[me])return;if(tripId)renderTrip();else if(first){first=false;then?then():renderGroup(true)}else renderGroup(false)};
   unsubs.push(onSnapshot(D('tg',id),s=>{clearTimeout(to);if(!s.exists()){$('#app').innerHTML=`<p class="empty">${T().noGroup}</p>`;return}group=s.data();upd()},err));
   const sub=(name,fn)=>unsubs.push(onSnapshot(C('tg',id,name),s=>{const o={};s.forEach(d=>{const x=d.data();if(x&&x.id)o[x.id]=x});fn(o);upd()},err));
-  sub('members',o=>members=o);sub('countries',o=>countries=o);sub('trips',o=>trips=o);sub('cplaces',o=>cplaces=o);
+  sub('members',o=>members=o);sub('countries',o=>countries=o);sub('trips',o=>trips=o);sub('cplaces',o=>cplaces=o);sub('cvisits',o=>cvisits=o);sub('cregions',o=>cregions=o);
 }
 function renderGroup(full){
   if(!group||tripId)return;
@@ -469,7 +474,8 @@ function mapLists(){
   const el=$('#clists');if(!el)return;const t=T();
   const list=s=>Object.values(countries).filter(c=>c.s===s).sort((a,b)=>cname(a.id).localeCompare(cname(b.id),LOC[LANG]));
   const nsp={};visitedSpots().forEach(s=>nsp[s.cc]=(nsp[s.cc]||0)+1);
-  const chips=(arr,cls)=>`<div class="clist">${arr.map(c=>`<button class="cchip ${cls}" data-cc="${esc(c.id)}"><span class="flag">${flag(c.id)}</span>${esc(cname(c.id))}${nsp[c.id]?` <b class="mut">· ${nsp[c.id]}</b>`:''}</button>`).join('')}</div>`;
+  const yrs=cc=>{const y=[...new Set(visitsOf(cc).map(v=>v.year).filter(Boolean))];return y.length>3?y.slice(0,3).join(', ')+'…':y.join(', ')};
+  const chips=(arr,cls)=>`<div class="clist">${arr.map(c=>`<button class="cchip ${cls}" data-cc="${esc(c.id)}"><span class="flag">${flag(c.id)}</span>${esc(cname(c.id))}${yrs(c.id)?` <span class="mut">${esc(yrs(c.id))}</span>`:''}${nsp[c.id]?` <b class="mut">· ${nsp[c.id]} 📍</b>`:''}</button>`).join('')}</div>`;
   const v=list('v'),p=list('p');
   el.innerHTML=`<div class="sec">${t.visited} · ${v.length}</div>${v.length?chips(v,'v'):`<p class="mut">${t.noVisited}</p>`}<div class="sec">${t.pending} · ${p.length}</div>${p.length?chips(p,'p'):`<p class="mut">${t.noPending}</p>`}`;
 }
@@ -482,19 +488,67 @@ function countrySearch(q){
 function countrySheet(cc){
   const sp=visitedSpots().filter(x=>x.cc===cc).sort((a,b)=>String(b.year||'').localeCompare(String(a.year||''))||String(a.name).localeCompare(String(b.name)));
   const t=T(),c=countries[cc],ts=Object.values(trips).filter(x=>x.cc===cc).sort((a,b)=>String(b.start).localeCompare(String(a.start)));
+  const vs=visitsOf(cc),rg=RG[cc],rgDone=rg?rg.feats.filter(f=>regionDone(cc,f.key)).length:0;
+  if(!rg&&!rgErr[cc])loadRegions(cc);
+  const keepScroll=sheetKind==='country'&&openSel===cc?$('#panel').scrollTop:0;
   openSel=cc;paintMap();openSheet('country');
+  setTimeout(()=>{if(keepScroll)$('#panel').scrollTop=keepScroll},0);
   $('#panel').innerHTML=`<div class="grab"></div><div style="display:flex;gap:12px;align-items:center"><span style="font-size:48px">${flag(cc)}</span><h3>${esc(cname(cc))}</h3></div>
   ${c&&c.by?`<p class="mut">${t.markedBy} ${esc(nameOf(c.by))}</p>`:''}
   <div style="display:grid;gap:8px;margin-top:12px">
-    <button class="btn" style="background:var(--vis)" data-mark="v" data-cc="${cc}">${c&&c.s==='v'?'✓ ':''}${t.markV}</button>
+    <button class="btn" style="background:var(--vis)" data-markv="${cc}">${c&&c.s==='v'?'✓ ':''}${t.markV}</button>
     <button class="btn" style="background:var(--pen);color:#2b1d00" data-mark="p" data-cc="${cc}">${c&&c.s==='p'?'✓ ':''}${t.markP}</button>
     ${c?`<button class="ghost" data-mark="" data-cc="${cc}">${t.unmark}</button>`:''}
   </div>
+  ${c&&c.s==='v'||vs.length?`<div class="sec">${t.visitsH}${vs.length?' · '+vs.length:''}</div>
+  ${vs.length?`<div class="clist">${vs.map(v=>`<span class="cchip v" style="padding-right:4px"><b>${esc(v.year||'—')}</b>${v.note?` <span class="mut">${esc(v.note)}</span>`:''}<button class="x" style="min-height:30px;width:30px" data-vdel="${esc(v.id)}" aria-label="×">×</button></span>`).join('')}</div>`:`<p class="mut">${t.noVisits}</p>`}
+  <button class="ghost" data-markv="${cc}" style="width:100%;margin-top:6px">${t.addVisit}</button>`:''}
+  <div class="sec">${t.regionsH}${rg?' · '+t.regionsCount(rgDone,rg.feats.length):''}</div>
+  <div id="rmap" class="rmap">${rg?regionSvg(cc,rg,sp):`<p class="empty">${rgErr[cc]?t.regionsErr:t.regionsLoading}</p>`}</div>
+  ${rg?`<p class="mut" style="margin:6px 0 0">${t.tapRegions}</p>${rgDone?`<div class="clist" style="margin-top:6px">${rg.feats.filter(f=>regionDone(cc,f.key)).map(f=>`<span class="cchip v">${esc(f.name)}</span>`).join('')}</div>`:''}`:''}
   <div class="sec">${t.placesH}${sp.length?' · '+sp.length:''}</div>
   ${sp.length?sp.map(x=>`<div class="place"><span class="ic">${x.src==='t'?'✈️':'📍'}</span><span class="tx"><b>${esc(x.name)}</b><br><span class="mut">${[x.year,x.src==='t'?t.fromTrip:'',x.note].filter(Boolean).map(esc).join(' · ')}${x.by&&members[x.by]?' · '+esc(nameOf(x.by)):''}</span></span>${x.src==='p'?`<button class="x" data-cpdel="${esc(x.id)}" aria-label="×">×</button>`:''}</div>`).join(''):`<p class="mut">${t.noPlaces}</p>`}
   <button class="ghost" data-addcp="${cc}" style="width:100%;margin-top:6px">${t.addPlace}</button>
   ${ts.length?`<div class="sec">${t.tripsThere}</div>${ts.map(tripCard).join('')}`:''}
   <button class="ghost" data-close style="width:100%;margin-top:12px">${t.close}</button>`;
+}
+const visitsOf=cc=>Object.values(cvisits).filter(v=>v.cc===cc).sort((a,b)=>String(a.year||'').localeCompare(String(b.year||''))||a.at-b.at);
+function visitSheet(cc){
+  const t=T();openSheet('visit');
+  $('#panel').innerHTML=`<div class="grab"></div><div style="display:flex;gap:10px;align-items:center"><span style="font-size:34px">${flag(cc)}</span><h3>${t.visitH}</h3></div>
+  <form id="fVisit" data-cc="${cc}" style="display:grid;gap:10px;margin-top:10px" autocomplete="off">
+    <label class="lbl">${t.year}<input id="vy" inputmode="numeric" maxlength="4" value="${new Date().getFullYear()}"></label>
+    <input id="vn" maxlength="120" placeholder="${esc(t.visitNotePh)}">
+    <button class="btn">${t.save}</button><button type="button" class="ghost" data-backcc="${cc}">${t.cancel}</button>
+  </form>`;
+  setTimeout(()=>{const y=$('#vy');if(y){y.focus();y.select()}},60);
+}
+/* regiones (geoBoundaries ADM1) */
+const RG={},rgErr={},rgLoading={};
+const rkey=f=>String(f.properties.shapeISO||f.properties.shapeName||f.properties.shapeID||'').replace(/[^\w-]/g,'_').slice(0,60);
+const regionDone=(cc,k)=>!!cregions[cc+'_'+k];
+function rewind(g){const rev=p=>p.map(r=>r.slice().reverse());
+  if(g.type==='Polygon'){if(d3.geoArea(g)>2*Math.PI)g.coordinates=rev(g.coordinates)}
+  else if(g.type==='MultiPolygon')g.coordinates=g.coordinates.map(p=>d3.geoArea({type:'Polygon',coordinates:p})>2*Math.PI?rev(p):p);}
+async function loadRegions(cc){
+  if(rgLoading[cc]||!window.d3)return;rgLoading[cc]=true;
+  try{
+    if(!A2A3[cc])await loadCountryNames();
+    const a3=A2A3[cc];if(!a3)throw new Error('iso');
+    const meta=await (await fetch(`https://www.geoboundaries.org/api/current/gbOpen/${a3}/ADM1/`)).json();
+    const url=String(meta.simplifiedGeometryGeoJSON||meta.gjDownloadURL||'');if(!/^https:\/\//.test(url))throw new Error('url');
+    const gj=await (await fetch(url)).json();
+    const feats=(gj.features||[]).filter(f=>f.geometry);feats.forEach(f=>rewind(f.geometry));
+    const fc={type:'FeatureCollection',features:feats},ctr=d3.geoCentroid(fc);
+    const W=400,H=300,proj=d3.geoMercator().rotate([-ctr[0],0]).fitExtent([[6,6],[W-6,H-6]],fc),path=d3.geoPath(proj);
+    RG[cc]={W,H,proj,feats:feats.map(f=>({key:rkey(f),name:f.properties.shapeName||'',d:path(f)})).filter(f=>f.d&&f.key).sort((a,b)=>a.name.localeCompare(b.name,LOC[LANG]))};
+  }catch(e){console.error(e);rgErr[cc]=true}
+  rgLoading[cc]=false;
+  if(sheetKind==='country'&&openSel===cc)countrySheet(cc);
+}
+function regionSvg(cc,rg,sp){
+  const dots=sp.map(s=>{const xy=rg.proj([s.lon,s.lat]);return xy&&isFinite(xy[0])?`<circle cx="${xy[0].toFixed(1)}" cy="${xy[1].toFixed(1)}" r="3.5"/>`:''}).join('');
+  return `<svg viewBox="0 0 ${rg.W} ${rg.H}" role="img" aria-label="${esc(T().regionsH)}">${rg.feats.map(f=>`<path data-reg="${esc(f.key)}" data-rcc="${cc}" data-rname="${esc(f.name)}" class="${regionDone(cc,f.key)?'v':''}" d="${f.d}"><title>${esc(f.name)}</title></path>`).join('')}<g class="rdots">${dots}</g></svg>`;
 }
 let cpFound=[],cpSel=null,cpTimer=null,cpSeq=0;
 function cplaceSheet(cc){
@@ -760,6 +814,10 @@ function taskSheet(kind){
 /* ---------- eventos ---------- */
 document.addEventListener('click',async e=>{
   if(e.target.id==='sheet'){closeSheet();return}
+  const rp=e.target.closest('path[data-reg]');
+  if(rp){const cc=rp.dataset.rcc,k=rp.dataset.reg,id=cc+'_'+k;
+    try{if(cregions[id])await deleteDoc(D('tg',cur,'cregions',id));else{await setDoc(D('tg',cur,'cregions',id),{id,cc,rid:k,name:rp.dataset.rname,by:me,at:Date.now()});if(!countries[cc]||countries[cc].s!=='v')setDoc(D('tg',cur,'countries',cc),{id:cc,s:'v',by:me,at:Date.now()}).catch(()=>{})}}catch(err){toast(T().errSave)}
+    return}
   const b=e.target.closest('button');if(!b)return;
   const t=T();
   if(b.dataset.lang){setLang(b.dataset.lang);return}
@@ -776,6 +834,8 @@ document.addEventListener('click',async e=>{
   if(b.dataset.zoom&&mapState){const{svg,zoom}=mapState;if(b.dataset.zoom==='reset')svg.transition().duration(300).call(zoom.transform,d3.zoomIdentity);else svg.transition().duration(250).call(zoom.scaleBy,b.dataset.zoom==='in'?2:.5);return}
   if(b.dataset.mark!==undefined){markCountry(b.dataset.cc,b.dataset.mark);return}
   if(b.dataset.addcp){cplaceSheet(b.dataset.addcp);return}
+  if(b.dataset.markv){visitSheet(b.dataset.markv);return}
+  if(b.dataset.vdel){deleteDoc(D('tg',cur,'cvisits',b.dataset.vdel)).catch(()=>toast(t.errSave));return}
   if(b.dataset.backcc){countrySheet(b.dataset.backcc);return}
   if(b.dataset.cpg){cpSel=cpFound[+b.dataset.cpg];$('#cq').value=cpSel.name;$('#cqres').innerHTML='';return}
   if(b.dataset.cpdel){deleteDoc(D('tg',cur,'cplaces',b.dataset.cpdel)).catch(()=>toast(t.errSave));return}
@@ -819,6 +879,10 @@ document.addEventListener('submit',async e=>{
   if(f.id==='fNew'){const v=$('#gn').value.trim();if(v)createGroup(v);return}
   if(f.id==='fJoin'){const v=$('#gc').value.trim().toUpperCase();if(v)joinGroup(v);return}
   if(f.id==='fTrip'){saveTrip(f);return}
+  if(f.id==='fVisit'){const cc=f.dataset.cc,y=$('#vy').value.replace(/\D/g,'').slice(0,4),n=$('#vn').value.trim();
+    try{if(!countries[cc]||countries[cc].s!=='v')await setDoc(D('tg',cur,'countries',cc),{id:cc,s:'v',by:me,at:Date.now()});
+      if(y||n){const id=rid();await setDoc(D('tg',cur,'cvisits',id),{id,cc,year:y,note:n,by:me,at:Date.now()})}
+      toast(t.saved);countrySheet(cc)}catch(err){console.error(err);toast(t.errSave)}return}
   if(f.id==='fCp'){const cc=f.dataset.cc;if(!cpSel){toast(t.choosePlace);return}const id=rid();
     try{await setDoc(D('tg',cur,'cplaces',id),{id,cc,name:cpSel.name,sub:cpSel.sub,lat:cpSel.lat,lon:cpSel.lon,year:$('#cyr').value.replace(/\D/g,''),note:$('#cnt').value.trim(),by:me,at:Date.now()});
       if(!countries[cc]||countries[cc].s!=='v')await setDoc(D('tg',cur,'countries',cc),{id:cc,s:'v',by:me,at:Date.now()});
