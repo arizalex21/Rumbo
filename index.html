@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-512.png?v=2">
 <link rel="icon" type="image/png" href="icon-512.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f8f9,#071a26);--ink:light-dark(#0d2230,#e8f1f6);--mut:light-dark(#5b6f7c,#9fb4c1);--card:light-dark(#fff,#0e2736);--line:light-dark(#dbe4ea,#1d3a4b);--acc:light-dark(#e4572e,#ff7a52);--soft:light-dark(#fde9e2,#3a1f17);--sea:light-dark(#cfe3ef,#0c2f44);--land:light-dark(#e9e4d8,#2a3b45);--vis:#2b9348;--pen:#f2a900}
@@ -128,6 +128,49 @@ a{color:var(--acc)}
 .nhc small{display:block;font-family:"DM Sans",sans-serif;font-size:12px}
 .wk img{width:100%;height:170px;object-fit:cover;border-radius:14px;margin-bottom:8px}
 .wk p{margin:0 0 6px}
+.pcwrap{position:relative;margin-top:8px}
+.pcwrap canvas{display:none}
+.pcwrap img{display:block;width:100%;border-radius:10px;box-shadow:0 8px 24px #0004;min-height:120px;background:var(--sea)}
+textarea{resize:none}
+.mapmodes{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:0 0 8px}
+.mapbox.globe{background:transparent;margin:0}
+.mapbox.globe svg{max-width:520px;margin:0 auto}
+.mapbox .ocean{fill:var(--sea)}
+.mapbox .grat{fill:none;stroke:var(--bg);stroke-width:.6;opacity:.6}
+.film{position:absolute;left:12px;bottom:12px;background:#000b;color:#fff;border-radius:14px;padding:8px 14px;display:none;pointer-events:none}
+.film.on{display:block}
+.film b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:44px;line-height:1}
+.gcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:6px}
+.flagq{text-align:center;font-size:120px;line-height:1.15;margin:6px 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts button{background:var(--bg);border:1.5px solid var(--line);font-weight:700;font-size:16px;padding:8px;line-height:1.2}
+.gres{text-align:center;font-size:20px;font-weight:700;margin:4px 0}
+.gres.ok{color:var(--vis)}.gres.ko{color:var(--acc)}
+.winner{display:flex;gap:12px;align-items:center;background:linear-gradient(115deg,#1b2a6b,#5e2c74 45%,#d1495b);color:#fff;border-radius:16px;padding:12px 16px;font-size:16px}
+.winner>:first-child{font-size:34px}
+.prize{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:10px}
+.prize .ghost{min-height:38px;flex:none}
+.rank{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rank.head{border:0;padding:0}
+.rank .pos{width:20px;text-align:center;font-weight:700;color:var(--mut)}
+.rank b{width:46px;text-align:end;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px}
+.rank b small{font-family:"DM Sans",sans-serif;font-size:11px;color:var(--mut)}
+.wdots{display:flex;gap:4px}
+.wdots i{width:12px;height:12px;border-radius:50%;background:var(--line);font-style:normal}
+.wdots i.lt{background:none;font-size:10px;text-align:center;color:var(--mut);text-transform:uppercase}
+.wdots i.ok{background:var(--vis)}.wdots i.ko{background:var(--acc)}.wdots i.td{outline:2px solid var(--ink);outline-offset:1px}
+.champ{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.champh{display:grid;margin-bottom:6px}
+.cw{display:flex;align-items:center;gap:10px;padding:5px 0}
+.cups{display:flex;gap:2px}
+.cups i{font-style:normal;font-size:18px;filter:grayscale(1);opacity:.25}
+.cups i.on{filter:none;opacity:1}
+.compass svg{width:240px;max-width:80%;display:block;margin:10px auto}
+.cring{fill:var(--card);stroke:var(--line);stroke-width:3}
+.ctick{stroke:var(--mut);stroke-width:3}
+.cn{font-weight:700;fill:var(--acc);font-size:20px}
+.cdist{text-align:center;font-size:16px;margin:6px 0}
+.cdist b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:38px}
 .ess{display:grid;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
 .thero{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px}
 .thero h3{font-size:30px}
@@ -177,7 +220,7 @@ footer{max-width:820px;margin:40px auto 0;padding:0 16px;font-size:12px;color:va
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,signInAnonymously,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,onSnapshot,query,where} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const fb=initializeApp({
   apiKey:"AIzaSyDvldTl4FNr8FJVEvjiBJOavWmiKZZfYvw",
@@ -208,7 +251,7 @@ es:{heroSub:'Viajes en grupo: el mapa de todo lo que habéis recorrido, lo que o
  findCountry:'Buscar un país…',noVisited:'Aún no habéis marcado ningún país. Toca uno en el mapa.',noPending:'Nada pendiente todavía.',
  markV:'Hemos ido',markP:'Queremos ir',unmark:'Quitar',tripsThere:'Viajes aquí',markedBy:'Marcado por',placesH:'Lo que hemos visitado',visitsH:'Nuestras visitas',addVisit:'＋ Añadir visita',visitH:'¿Cuándo fuisteis?',year:'Año',visitNotePh:'Nota (opcional): con quién, qué tal…',noVisits:'Sin visitas apuntadas.',citiesH:'Ciudades visitadas',tapCities:'Toca las ciudades en las que habéis estado.',citiesLoading:'Cargando ciudades…',citiesErr:'No se pudieron cargar las ciudades de este país. Prueba en un rato.',allYears:'Todos los años',inYear:y=>`Visitados en ${y}`,placesK:'Lugares',tripsK:'Viajes',countriesK:'Países',newK:'Nuevos',contK:'Continentes',conts:{EU:'Europa',AS:'Asia',AF:'África',NA:'América del Norte',SA:'América del Sur',OC:'Oceanía',AN:'Antártida'},regionsH:'Regiones visitadas',regionsCount:(a,b)=>`${a} de ${b}`,tapRegions:'Toca las regiones en las que habéis estado.',regionsLoading:'Cargando regiones…',regionsErr:'No se pudo cargar el mapa de regiones de este país.',addPlace:'＋ Añadir lugar',placeH:'Añadir lugar visitado',placePh:'Busca una ciudad o lugar…',yearOpt:'Año (opcional)',noteOpt:'Nota (opcional)',noPlaces:'Aún no hay lugares. Añade las ciudades o sitios que habéis visitado.',fromTrip:'viaje',choosePlace:'Elige un lugar de la lista',
  now:'En curso',next:'Próximos',past:'Pasados',noTrips:'Aún no hay viajes. Crea el primero con el botón de abajo.',newTrip:'＋ Nuevo viaje',inDays:n=>n===1?'mañana':`faltan ${n} días`,daysLeft:'días',dayN:(n,t)=>`día ${n} de ${t}`,ended:'terminado',
- tripH:'Nuevo viaje',gsetH:'Ajustes del grupo',inviteCode:'Código para invitar',copyInvite:'Copiar invitación',membersH:'Miembros',admin:'Admin',expel:'Expulsar',expelled:'Expulsado del grupo',newCode:'Cambiar código',newCodeTip:'Úsalo si alguien expulsado tiene el código: el antiguo dejará de funcionar.',codeChanged:'Código cambiado',leave:'Salir del grupo',left:'Has salido del grupo',delGroup:'Eliminar grupo',delGroupTip:'Se borra el grupo para todos. No se puede deshacer.',groupDeleted:'Grupo eliminado',forget:'Quitar de mi lista',tInfo:'Resumen',nextTrip:'Próximo viaje',nowTrip:'Viaje en curso',otherTrips:'Más viajes',finish:'Finalizar viaje',finished:'Viaje finalizado ✓',reopen:'Reabrir',finishedToast:'¡Viaje finalizado! Añadido al mapa',aboutH:'Sobre el destino',moreWiki:'Leer más en Wikipedia ↗',mustSee:'Imprescindibles',mustLoading:'Buscando imprescindibles…',mustNone:'No hemos encontrado imprescindibles cerca.',essH:'Lo que hay que llevar sí o sí',docDni:'DNI o pasaporte en vigor',docPass:'Pasaporte en vigor (revisa la validez mínima que exigen)',ehic:'Tarjeta Sanitaria Europea',insurance:'Seguro de viaje con asistencia médica',curL:'Moneda',emerg:'Emergencias: 112',visaL:'Visado y requisitos de entrada',visaLink:'Recomendaciones de viaje de Exteriores ↗',vacL:'Vacunas y salud',vacLink:'Sanidad: vacunación internacional ↗',vacTip:'Para destinos tropicales o lejanos, pide cita en un centro de vacunación internacional 4–6 semanas antes.',addEss:'＋ Añadir lo básico a la maleta',essAdded:'Añadido a la maleta',essNote:'Pensado para documentación española. Comprueba siempre los requisitos oficiales antes de viajar.',baseBag:['Cargador y adaptador de enchufe','Tarjeta bancaria sin comisiones','Mapas sin conexión descargados','Medicinas habituales','Copia digital de los documentos'],countryOpt:'País entero',whereTo:'¿A dónde vais?',change:'Cambiar',whenGo:'¿Cuándo?',durs:['Finde','1 semana','2 semanas'],nameOpt:'Nombre (opcional)',createTrip:'Crear viaje',editTrip:'Editar viaje',tripName:'Nombre del viaje',tripNamePh:'Ej: Roma con los de siempre',dest:'Destino',destPh:'Busca una ciudad…',from:'Desde',to:'Hasta',currency:'Moneda de los gastos',save:'Guardar',cancel:'Cancelar',close:'Cerrar',chooseDest:'Elige un destino de la lista',datesErr:'Revisa las fechas',delTrip:'Borrar viaje',sure:'¿Seguro? Pulsa otra vez',deleted:'Borrado',errSave:'No se pudo guardar',saved:'Guardado',
+ tripH:'Nuevo viaje',tGame:'Juego',flat:'Plano',globe:'Globo',film:'▶ Película',filmNone:'Añadid visitas con año para ver la película.',gameQ:'¿De qué país es esta bandera?',right:'¡Correcto!',wrong:'¡Casi!',wasX:c=>`Era ${c}`,comeBack:'Mañana tendrás otra bandera.',weekH:'Ranking de la semana',weekEnds:n=>n===0?'La semana se cierra hoy, domingo':`Se cierra el domingo · quedan ${n} días`,pts:'pts',prizeH:'Premio para el campeón',champH:'Campeonato',champRule:'Gana el primero que consiga 5 semanas',champion:n=>`¡${n} es el campeón!`,newSeason:'Empezar nueva temporada',seasonN:n=>`Temporada ${n}`,noPrize:'Sin premio todavía.',setPrize:'Poner premio',prizePh:'Ej: El último paga las cañas 🍻',lastWinner:'Ganador de la semana pasada',noPlays:'Nadie ha jugado aún esta semana.',compass:'🧭 Brújula al destino',compassH:'Brújula',compassHint:'Sujeta el móvil en horizontal: la flecha apunta hacia el destino.',compassNoPerm:'Sin permiso de orientación: la flecha indica el rumbo respecto al norte (arriba).',toDest:d=>`hasta ${d}`,postcard:'💌 Crear postal',postH:'Tu postal',greet:'Saludos desde',msgPh:'Escribe tu mensaje…',defMsg:'¡Os echamos de menos! Aquí todo genial.',share:'Compartir',saveTip:'También puedes mantener pulsada la imagen para guardarla en Fotos.',shareErr:'No se pudo compartir. Mantén pulsada la imagen para guardarla.',postMaking:'Preparando la postal…',gsetH:'Ajustes del grupo',inviteCode:'Código para invitar',copyInvite:'Copiar invitación',membersH:'Miembros',admin:'Admin',expel:'Expulsar',expelled:'Expulsado del grupo',newCode:'Cambiar código',newCodeTip:'Úsalo si alguien expulsado tiene el código: el antiguo dejará de funcionar.',codeChanged:'Código cambiado',leave:'Salir del grupo',left:'Has salido del grupo',delGroup:'Eliminar grupo',delGroupTip:'Se borra el grupo para todos. No se puede deshacer.',groupDeleted:'Grupo eliminado',forget:'Quitar de mi lista',tInfo:'Resumen',nextTrip:'Próximo viaje',nowTrip:'Viaje en curso',otherTrips:'Más viajes',finish:'Finalizar viaje',finished:'Viaje finalizado ✓',reopen:'Reabrir',finishedToast:'¡Viaje finalizado! Añadido al mapa',aboutH:'Sobre el destino',moreWiki:'Leer más en Wikipedia ↗',mustSee:'Imprescindibles',mustLoading:'Buscando imprescindibles…',mustNone:'No hemos encontrado imprescindibles cerca.',essH:'Lo que hay que llevar sí o sí',docDni:'DNI o pasaporte en vigor',docPass:'Pasaporte en vigor (revisa la validez mínima que exigen)',ehic:'Tarjeta Sanitaria Europea',insurance:'Seguro de viaje con asistencia médica',curL:'Moneda',emerg:'Emergencias: 112',visaL:'Visado y requisitos de entrada',visaLink:'Recomendaciones de viaje de Exteriores ↗',vacL:'Vacunas y salud',vacLink:'Sanidad: vacunación internacional ↗',vacTip:'Para destinos tropicales o lejanos, pide cita en un centro de vacunación internacional 4–6 semanas antes.',addEss:'＋ Añadir lo básico a la maleta',essAdded:'Añadido a la maleta',essNote:'Pensado para documentación española. Comprueba siempre los requisitos oficiales antes de viajar.',baseBag:['Cargador y adaptador de enchufe','Tarjeta bancaria sin comisiones','Mapas sin conexión descargados','Medicinas habituales','Copia digital de los documentos'],countryOpt:'País entero',whereTo:'¿A dónde vais?',change:'Cambiar',whenGo:'¿Cuándo? (opcional)',noDates:'Sin fechas',ideasH:'Ideas y planes',durs:['Finde','1 semana','2 semanas'],nameOpt:'Nombre (opcional)',createTrip:'Crear viaje',editTrip:'Editar viaje',tripName:'Nombre del viaje',tripNamePh:'Ej: Roma con los de siempre',dest:'Destino',destPh:'Busca una ciudad…',from:'Desde',to:'Hasta',currency:'Moneda de los gastos',save:'Guardar',cancel:'Cancelar',close:'Cerrar',chooseDest:'Elige un destino de la lista',datesErr:'Revisa las fechas',delTrip:'Borrar viaje',sure:'¿Seguro? Pulsa otra vez',deleted:'Borrado',errSave:'No se pudo guardar',saved:'Guardado',
  tPlan:'Plan',tNear:'Cerca',tExp:'Gastos',tBook:'Reservas',tBag:'Maleta',
  addItem:'Añadir al plan',day:'Día',time:'Hora',whatPh:'¿Qué haréis?',noItems:'Nada planeado este día.',savedPlaces:'Sitios guardados',toPlan:'Al plan',
  nearDest:'Cerca del destino',nearMe:'Cerca de mí',nearLoading:'Buscando sitios…',nearErr:'No se pudieron cargar los sitios. Prueba en un rato.',nearNone:'No hay sitios de este tipo cerca.',geoErr:'No se pudo obtener tu ubicación.',how:'Cómo llegar',keep:'Guardar',kept:'Guardado ✓',
@@ -229,7 +272,7 @@ en:{heroSub:'Group travel: a map of everywhere you’ve been, everywhere you wan
  findCountry:'Find a country…',noVisited:'No countries marked yet. Tap one on the map.',noPending:'Nothing on the wishlist yet.',
  markV:'Been there',markP:'Want to go',unmark:'Remove',tripsThere:'Trips here',markedBy:'Marked by',placesH:'Places we’ve visited',visitsH:'Our visits',addVisit:'＋ Add a visit',visitH:'When did you go?',year:'Year',visitNotePh:'Note (optional): who with, how it went…',noVisits:'No visits recorded.',citiesH:'Cities visited',tapCities:'Tap the cities you’ve been to.',citiesLoading:'Loading cities…',citiesErr:'Couldn’t load the cities for this country. Try again later.',allYears:'All years',inYear:y=>`Visited in ${y}`,placesK:'Places',tripsK:'Trips',countriesK:'Countries',newK:'New',contK:'Continents',conts:{EU:'Europe',AS:'Asia',AF:'Africa',NA:'North America',SA:'South America',OC:'Oceania',AN:'Antarctica'},regionsH:'Regions visited',regionsCount:(a,b)=>`${a} of ${b}`,tapRegions:'Tap the regions you’ve been to.',regionsLoading:'Loading regions…',regionsErr:'Couldn’t load the region map for this country.',addPlace:'＋ Add a place',placeH:'Add a visited place',placePh:'Search for a city or place…',yearOpt:'Year (optional)',noteOpt:'Note (optional)',noPlaces:'No places yet. Add the cities or spots you’ve visited.',fromTrip:'trip',choosePlace:'Pick a place from the list',
  now:'Happening now',next:'Upcoming',past:'Past',noTrips:'No trips yet. Create the first one with the button below.',newTrip:'＋ New trip',inDays:n=>n===1?'tomorrow':`in ${n} days`,daysLeft:'days',dayN:(n,t)=>`day ${n} of ${t}`,ended:'finished',
- tripH:'New trip',gsetH:'Group settings',inviteCode:'Invite code',copyInvite:'Copy invite',membersH:'Members',admin:'Admin',expel:'Remove',expelled:'Removed from the group',newCode:'Change code',newCodeTip:'Use this if a removed member knows the code: the old one will stop working.',codeChanged:'Code changed',leave:'Leave group',left:'You left the group',delGroup:'Delete group',delGroupTip:'Deletes the group for everyone. This can’t be undone.',groupDeleted:'Group deleted',forget:'Remove from my list',tInfo:'Overview',nextTrip:'Next trip',nowTrip:'Trip in progress',otherTrips:'More trips',finish:'Finish trip',finished:'Trip finished ✓',reopen:'Reopen',finishedToast:'Trip finished! Added to the map',aboutH:'About the destination',moreWiki:'Read more on Wikipedia ↗',mustSee:'Must-sees',mustLoading:'Finding must-sees…',mustNone:'No must-sees found nearby.',essH:'What you must take',docDni:'Valid Spanish ID card or passport',docPass:'Valid passport (check the minimum validity required)',ehic:'European Health Insurance Card',insurance:'Travel insurance with medical cover',curL:'Currency',emerg:'Emergencies: 112',visaL:'Visa and entry requirements',visaLink:'Spanish Foreign Office travel advice ↗',vacL:'Vaccines and health',vacLink:'Spanish Health Ministry: travel vaccination ↗',vacTip:'For tropical or far-away destinations, book a travel vaccination appointment 4–6 weeks ahead.',addEss:'＋ Add the basics to the packing list',essAdded:'Added to the packing list',essNote:'Assumes Spanish documents. Always check the official requirements before you travel.',baseBag:['Charger and plug adapter','Fee-free bank card','Offline maps downloaded','Usual medicines','Digital copy of documents'],countryOpt:'Whole country',whereTo:'Where are you going?',change:'Change',whenGo:'When?',durs:['Weekend','1 week','2 weeks'],nameOpt:'Name (optional)',createTrip:'Create trip',editTrip:'Edit trip',tripName:'Trip name',tripNamePh:'E.g. Rome with the usual crew',dest:'Destination',destPh:'Search for a city…',from:'From',to:'To',currency:'Currency for expenses',save:'Save',cancel:'Cancel',close:'Close',chooseDest:'Pick a destination from the list',datesErr:'Check the dates',delTrip:'Delete trip',sure:'Sure? Tap again',deleted:'Deleted',errSave:'Couldn’t save',saved:'Saved',
+ tripH:'New trip',tGame:'Game',flat:'Flat',globe:'Globe',film:'▶ Film',filmNone:'Add visits with a year to watch the film.',gameQ:'Which country does this flag belong to?',right:'Correct!',wrong:'So close!',wasX:c=>`It was ${c}`,comeBack:'You’ll get another flag tomorrow.',weekH:'This week’s ranking',weekEnds:n=>n===0?'The week closes today, Sunday':`Closes on Sunday · ${n} days left`,pts:'pts',prizeH:'Prize for the champion',champH:'Championship',champRule:'First to win 5 weeks wins',champion:n=>`${n} is the champion!`,newSeason:'Start a new season',seasonN:n=>`Season ${n}`,noPrize:'No prize yet.',setPrize:'Set prize',prizePh:'E.g. Last place buys the drinks 🍻',lastWinner:'Last week’s winner',noPlays:'Nobody has played this week yet.',compass:'🧭 Compass to destination',compassH:'Compass',compassHint:'Hold your phone flat: the arrow points to the destination.',compassNoPerm:'No orientation permission: the arrow shows the bearing from north (up).',toDest:d=>`to ${d}`,postcard:'💌 Make a postcard',postH:'Your postcard',greet:'Greetings from',msgPh:'Write your message…',defMsg:'Missing you all! Everything’s great here.',share:'Share',saveTip:'You can also press and hold the image to save it to Photos.',shareErr:'Couldn’t share. Press and hold the image to save it.',postMaking:'Making your postcard…',gsetH:'Group settings',inviteCode:'Invite code',copyInvite:'Copy invite',membersH:'Members',admin:'Admin',expel:'Remove',expelled:'Removed from the group',newCode:'Change code',newCodeTip:'Use this if a removed member knows the code: the old one will stop working.',codeChanged:'Code changed',leave:'Leave group',left:'You left the group',delGroup:'Delete group',delGroupTip:'Deletes the group for everyone. This can’t be undone.',groupDeleted:'Group deleted',forget:'Remove from my list',tInfo:'Overview',nextTrip:'Next trip',nowTrip:'Trip in progress',otherTrips:'More trips',finish:'Finish trip',finished:'Trip finished ✓',reopen:'Reopen',finishedToast:'Trip finished! Added to the map',aboutH:'About the destination',moreWiki:'Read more on Wikipedia ↗',mustSee:'Must-sees',mustLoading:'Finding must-sees…',mustNone:'No must-sees found nearby.',essH:'What you must take',docDni:'Valid Spanish ID card or passport',docPass:'Valid passport (check the minimum validity required)',ehic:'European Health Insurance Card',insurance:'Travel insurance with medical cover',curL:'Currency',emerg:'Emergencies: 112',visaL:'Visa and entry requirements',visaLink:'Spanish Foreign Office travel advice ↗',vacL:'Vaccines and health',vacLink:'Spanish Health Ministry: travel vaccination ↗',vacTip:'For tropical or far-away destinations, book a travel vaccination appointment 4–6 weeks ahead.',addEss:'＋ Add the basics to the packing list',essAdded:'Added to the packing list',essNote:'Assumes Spanish documents. Always check the official requirements before you travel.',baseBag:['Charger and plug adapter','Fee-free bank card','Offline maps downloaded','Usual medicines','Digital copy of documents'],countryOpt:'Whole country',whereTo:'Where are you going?',change:'Change',whenGo:'When? (optional)',noDates:'No dates',ideasH:'Ideas and plans',durs:['Weekend','1 week','2 weeks'],nameOpt:'Name (optional)',createTrip:'Create trip',editTrip:'Edit trip',tripName:'Trip name',tripNamePh:'E.g. Rome with the usual crew',dest:'Destination',destPh:'Search for a city…',from:'From',to:'To',currency:'Currency for expenses',save:'Save',cancel:'Cancel',close:'Close',chooseDest:'Pick a destination from the list',datesErr:'Check the dates',delTrip:'Delete trip',sure:'Sure? Tap again',deleted:'Deleted',errSave:'Couldn’t save',saved:'Saved',
  tPlan:'Plan',tNear:'Nearby',tExp:'Expenses',tBook:'Bookings',tBag:'Packing',
  addItem:'Add to plan',day:'Day',time:'Time',whatPh:'What will you do?',noItems:'Nothing planned for this day.',savedPlaces:'Saved places',toPlan:'To plan',
  nearDest:'Near the destination',nearMe:'Near me',nearLoading:'Finding places…',nearErr:'Couldn’t load places. Try again later.',nearNone:'No places of this type nearby.',geoErr:'Couldn’t get your location.',how:'Directions',keep:'Save',kept:'Saved ✓',
@@ -250,7 +293,7 @@ eu:{heroSub:'Bidaiak taldean: ibilitako guztiaren mapa, falta zaizuena eta zuen 
  findCountry:'Bilatu herrialde bat…',noVisited:'Oraindik ez duzue herrialderik markatu. Sakatu bat mapan.',noPending:'Oraindik ez dago ezer zerrendan.',
  markV:'Joan gara',markP:'Joan nahi dugu',unmark:'Kendu',tripsThere:'Hemengo bidaiak',markedBy:'Markatzailea:',placesH:'Bisitatu duguna',visitsH:'Gure bisitak',addVisit:'＋ Gehitu bisita',visitH:'Noiz joan zineten?',year:'Urtea',visitNotePh:'Oharra (aukerakoa): norekin, nola joan zen…',noVisits:'Ez dago bisitarik apuntatuta.',citiesH:'Bisitatutako hiriak',tapCities:'Sakatu egon zareten hiriak.',citiesLoading:'Hiriak kargatzen…',citiesErr:'Ezin izan dira herrialde honetako hiriak kargatu. Saiatu geroago.',allYears:'Urte guztiak',inYear:y=>`${y}an bisitatuak`,placesK:'Tokiak',tripsK:'Bidaiak',countriesK:'Herrialdeak',newK:'Berriak',contK:'Kontinenteak',conts:{EU:'Europa',AS:'Asia',AF:'Afrika',NA:'Ipar Amerika',SA:'Hego Amerika',OC:'Ozeania',AN:'Antartika'},regionsH:'Bisitatutako eskualdeak',regionsCount:(a,b)=>`${a} / ${b}`,tapRegions:'Sakatu egon zareten eskualdeak.',regionsLoading:'Eskualdeak kargatzen…',regionsErr:'Ezin izan da herrialde honetako eskualdeen mapa kargatu.',addPlace:'＋ Gehitu tokia',placeH:'Gehitu bisitatutako tokia',placePh:'Bilatu hiri edo toki bat…',yearOpt:'Urtea (aukerakoa)',noteOpt:'Oharra (aukerakoa)',noPlaces:'Oraindik ez dago tokirik. Gehitu bisitatu dituzuen hiriak edo tokiak.',fromTrip:'bidaia',choosePlace:'Aukeratu toki bat zerrendatik',
  now:'Orain',next:'Hurrengoak',past:'Iraganekoak',noTrips:'Oraindik ez dago bidaiarik. Sortu lehena beheko botoiarekin.',newTrip:'＋ Bidaia berria',inDays:n=>n===1?'bihar':`${n} egun falta`,daysLeft:'egun',dayN:(n,t)=>`${t}tik ${n}. eguna`,ended:'amaituta',
- tripH:'Bidaia berria',gsetH:'Taldearen ezarpenak',inviteCode:'Gonbidatzeko kodea',copyInvite:'Kopiatu gonbidapena',membersH:'Kideak',admin:'Admina',expel:'Kanporatu',expelled:'Taldetik kanporatuta',newCode:'Aldatu kodea',newCodeTip:'Erabili kanporatutako norbaitek kodea badaki: zaharrak ez du gehiago funtzionatuko.',codeChanged:'Kodea aldatuta',leave:'Irten taldetik',left:'Taldetik irten zara',delGroup:'Ezabatu taldea',delGroupTip:'Talde guztientzat ezabatzen da. Ezin da desegin.',groupDeleted:'Taldea ezabatuta',forget:'Kendu nire zerrendatik',tInfo:'Laburpena',nextTrip:'Hurrengo bidaia',nowTrip:'Bidaia martxan',otherTrips:'Bidaia gehiago',finish:'Amaitu bidaia',finished:'Bidaia amaituta ✓',reopen:'Berriz ireki',finishedToast:'Bidaia amaituta! Mapan gehituta',aboutH:'Helmugari buruz',moreWiki:'Irakurri gehiago Wikipedian ↗',mustSee:'Ezinbestekoak',mustLoading:'Ezinbestekoak bilatzen…',mustNone:'Ez dugu ezinbestekorik aurkitu inguruan.',essH:'Bai ala bai eraman beharrekoa',docDni:'NAN edo pasaporte indarrean',docPass:'Pasaportea indarrean (egiaztatu eskatzen duten gutxieneko indarraldia)',ehic:'Europako Osasun Txartela',insurance:'Bidaia-asegurua, osasun-laguntzarekin',curL:'Txanpona',emerg:'Larrialdiak: 112',visaL:'Bisa eta sartzeko baldintzak',visaLink:'Kanpo Arazoetako bidaia-gomendioak ↗',vacL:'Txertoak eta osasuna',vacLink:'Osasun Ministerioa: nazioarteko txertaketa ↗',vacTip:'Helmuga tropikal edo urrunetarako, eskatu hitzordua nazioarteko txertaketa-zentro batean 4–6 aste lehenago.',addEss:'＋ Gehitu oinarrizkoa maletara',essAdded:'Maletara gehituta',essNote:'Espainiako dokumentazioa duten bidaiarientzat. Egiaztatu beti baldintza ofizialak bidaiatu aurretik.',baseBag:['Kargagailua eta entxufe-egokigailua','Komisiorik gabeko txartela','Lineaz kanpoko mapak deskargatuta','Ohiko botikak','Dokumentuen kopia digitala'],countryOpt:'Herrialde osoa',whereTo:'Nora zoazte?',change:'Aldatu',whenGo:'Noiz?',durs:['Asteburua','Aste 1','2 aste'],nameOpt:'Izena (aukerakoa)',createTrip:'Sortu bidaia',editTrip:'Editatu bidaia',tripName:'Bidaiaren izena',tripNamePh:'Adib.: Erroma betikoekin',dest:'Helmuga',destPh:'Bilatu hiri bat…',from:'Noiztik',to:'Noiz arte',currency:'Gastuen txanpona',save:'Gorde',cancel:'Utzi',close:'Itxi',chooseDest:'Aukeratu helmuga bat zerrendatik',datesErr:'Egiaztatu datak',delTrip:'Ezabatu bidaia',sure:'Ziur? Sakatu berriro',deleted:'Ezabatuta',errSave:'Ezin izan da gorde',saved:'Gordeta',
+ tripH:'Bidaia berria',tGame:'Jokoa',flat:'Laua',globe:'Globoa',film:'▶ Filma',filmNone:'Gehitu urtea duten bisitak filma ikusteko.',gameQ:'Zein herrialdetako bandera da hau?',right:'Zuzen!',wrong:'Ia-ia!',wasX:c=>`${c} zen`,comeBack:'Bihar beste bandera bat izango duzu.',weekH:'Asteko sailkapena',weekEnds:n=>n===0?'Astea gaur ixten da, igandea':`Igandean ixten da · ${n} egun falta`,pts:'pt',prizeH:'Txapeldunarentzako saria',champH:'Txapelketa',champRule:'5 aste irabazten dituen lehenak irabazten du',champion:n=>`${n} da txapelduna!`,newSeason:'Hasi denboraldi berria',seasonN:n=>`${n}. denboraldia`,noPrize:'Oraindik ez dago saririk.',setPrize:'Jarri saria',prizePh:'Adib.: Azkenak garagardoak ordainduko ditu 🍻',lastWinner:'Aurreko asteko irabazlea',noPlays:'Aste honetan oraindik inork ez du jokatu.',compass:'🧭 Helmugarako iparrorratza',compassH:'Iparrorratza',compassHint:'Eutsi mugikorrari horizontalean: geziak helmugara seinalatzen du.',compassNoPerm:'Orientazio-baimenik gabe: geziak iparrarekiko norabidea erakusten du (gora).',toDest:d=>`${d}(e)raino`,postcard:'💌 Sortu postala',postH:'Zure postala',greet:'Agur beroak hemendik:',msgPh:'Idatzi zure mezua…',defMsg:'Faltan botatzen zaituztegu! Hemen dena ederki.',share:'Partekatu',saveTip:'Irudia sakatuta mantendu dezakezu Argazkietan gordetzeko.',shareErr:'Ezin izan da partekatu. Mantendu sakatuta irudia gordetzeko.',postMaking:'Postala prestatzen…',gsetH:'Taldearen ezarpenak',inviteCode:'Gonbidatzeko kodea',copyInvite:'Kopiatu gonbidapena',membersH:'Kideak',admin:'Admina',expel:'Kanporatu',expelled:'Taldetik kanporatuta',newCode:'Aldatu kodea',newCodeTip:'Erabili kanporatutako norbaitek kodea badaki: zaharrak ez du gehiago funtzionatuko.',codeChanged:'Kodea aldatuta',leave:'Irten taldetik',left:'Taldetik irten zara',delGroup:'Ezabatu taldea',delGroupTip:'Talde guztientzat ezabatzen da. Ezin da desegin.',groupDeleted:'Taldea ezabatuta',forget:'Kendu nire zerrendatik',tInfo:'Laburpena',nextTrip:'Hurrengo bidaia',nowTrip:'Bidaia martxan',otherTrips:'Bidaia gehiago',finish:'Amaitu bidaia',finished:'Bidaia amaituta ✓',reopen:'Berriz ireki',finishedToast:'Bidaia amaituta! Mapan gehituta',aboutH:'Helmugari buruz',moreWiki:'Irakurri gehiago Wikipedian ↗',mustSee:'Ezinbestekoak',mustLoading:'Ezinbestekoak bilatzen…',mustNone:'Ez dugu ezinbestekorik aurkitu inguruan.',essH:'Bai ala bai eraman beharrekoa',docDni:'NAN edo pasaporte indarrean',docPass:'Pasaportea indarrean (egiaztatu eskatzen duten gutxieneko indarraldia)',ehic:'Europako Osasun Txartela',insurance:'Bidaia-asegurua, osasun-laguntzarekin',curL:'Txanpona',emerg:'Larrialdiak: 112',visaL:'Bisa eta sartzeko baldintzak',visaLink:'Kanpo Arazoetako bidaia-gomendioak ↗',vacL:'Txertoak eta osasuna',vacLink:'Osasun Ministerioa: nazioarteko txertaketa ↗',vacTip:'Helmuga tropikal edo urrunetarako, eskatu hitzordua nazioarteko txertaketa-zentro batean 4–6 aste lehenago.',addEss:'＋ Gehitu oinarrizkoa maletara',essAdded:'Maletara gehituta',essNote:'Espainiako dokumentazioa duten bidaiarientzat. Egiaztatu beti baldintza ofizialak bidaiatu aurretik.',baseBag:['Kargagailua eta entxufe-egokigailua','Komisiorik gabeko txartela','Lineaz kanpoko mapak deskargatuta','Ohiko botikak','Dokumentuen kopia digitala'],countryOpt:'Herrialde osoa',whereTo:'Nora zoazte?',change:'Aldatu',whenGo:'Noiz? (aukerakoa)',noDates:'Datarik gabe',ideasH:'Ideiak eta planak',durs:['Asteburua','Aste 1','2 aste'],nameOpt:'Izena (aukerakoa)',createTrip:'Sortu bidaia',editTrip:'Editatu bidaia',tripName:'Bidaiaren izena',tripNamePh:'Adib.: Erroma betikoekin',dest:'Helmuga',destPh:'Bilatu hiri bat…',from:'Noiztik',to:'Noiz arte',currency:'Gastuen txanpona',save:'Gorde',cancel:'Utzi',close:'Itxi',chooseDest:'Aukeratu helmuga bat zerrendatik',datesErr:'Egiaztatu datak',delTrip:'Ezabatu bidaia',sure:'Ziur? Sakatu berriro',deleted:'Ezabatuta',errSave:'Ezin izan da gorde',saved:'Gordeta',
  tPlan:'Plana',tNear:'Inguruan',tExp:'Gastuak',tBook:'Erreserbak',tBag:'Maleta',
  addItem:'Gehitu planera',day:'Eguna',time:'Ordua',whatPh:'Zer egingo duzue?',noItems:'Ez dago ezer egun honetarako.',savedPlaces:'Gordetako tokiak',toPlan:'Planera',
  nearDest:'Helmugaren inguruan',nearMe:'Nire inguruan',nearLoading:'Tokiak bilatzen…',nearErr:'Ezin izan dira tokiak kargatu. Saiatu geroago.',nearNone:'Ez dago mota honetako tokirik inguruan.',geoErr:'Ezin izan da zure kokapena lortu.',how:'Nola iritsi',keep:'Gorde',kept:'Gordeta ✓',
@@ -286,7 +329,7 @@ const okUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u);
 const CURS=['EUR','USD','GBP','CHF','JPY','MXN','ARS','COP','CLP','PEN','BRL','MAD','TRY','THB','CZK','HUF','PLN','SEK','NOK','DKK','ISK','CAD','AUD'];
 
 let me=null,myName='',ready=false;
-let groups=[],cur=null,group=null,members={},countries={},trips={},cplaces={},cvisits={},cregions={},ccities={},yearF='',unsubs=[],gtab='map',openSel=null,sheetKind=null;
+let groups=[],cur=null,group=null,members={},countries={},trips={},cplaces={},cvisits={},cregions={},ccities={},fgame={},fweeks={},yearF='',mapMode='flat',globeRot=[10,-25],film=null,unsubs=[],gtab='map',openSel=null,sheetKind=null;
 let tripId=null,trip=null,ttab='info',tsubs=[],items={},exps={},books={},tasks={},places={};
 try{myName=localStorage.getItem('cine_name')||''}catch(e){}
 const saveName=n=>{myName=n;try{localStorage.setItem('cine_name',n)}catch(e){}};
@@ -369,7 +412,7 @@ const SCENE=`<svg class="scene" viewBox="0 0 800 400" preserveAspectRatio="xMidY
 const heroHeader=sub=>setHeader(`<div class="hero">${SCENE}<div class="htx"><h1>RUMBO</h1><p>${esc(sub)}</p></div></div>`);
 const barHeader=(title,extra='')=>setHeader(`<div class="bar"><button class="back" data-back aria-label="‹">‹</button><h2>${esc(title)}</h2>${extra}</div>`);
 function openSheet(k){sheetKind=k;$('#sheet').classList.add('on');document.body.style.overflow='hidden'}
-function closeSheet(){sheetKind=null;$('#sheet').classList.remove('on');document.body.style.overflow='';if(openSel){openSel=null;paintMap()}}
+function closeSheet(){if(compassOff){compassOff();compassOff=null}sheetKind=null;$('#sheet').classList.remove('on');document.body.style.overflow='';if(openSel){openSel=null;paintMap()}}
 
 /* ---------- inicio ---------- */
 const standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
@@ -417,7 +460,7 @@ function stopSubs(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];stopTrip()
 function stopTrip(){tsubs.forEach(u=>{try{u()}catch(e){}});tsubs=[];tripId=null;trip=null;items={};exps={};books={};tasks={};places={};destroyLeaflet()}
 function openGroup(id,then){
   if(cur===id){then?then():renderGroup(true);return}
-  stopSubs();cur=id;group=null;members={};countries={};trips={};cplaces={};cvisits={};cregions={};ccities={};yearF='';gtab='map';mapState=null;
+  stopSubs();cur=id;group=null;members={};countries={};trips={};cplaces={};cvisits={};cregions={};ccities={};fgame={};fweeks={};yearF='';gtab='map';mapState=null;
   barHeader(T().loading);$('#app').innerHTML=`<p class="empty">${T().loading}</p>`;
   const to=setTimeout(()=>{if(cur===id&&!group)$('#app').innerHTML=`<p class="empty">${T().slow}</p>`},10000);
   const err=e=>{clearTimeout(to);if(e&&e.code==='permission-denied'&&!group){deadGroup(id,T().notMember)}else toast(T().connErr)};
@@ -426,6 +469,8 @@ function openGroup(id,then){
   unsubs.push(onSnapshot(D('tg',id),s=>{clearTimeout(to);if(!s.exists()){deadGroup(id,T().noGroup);return}group=s.data();upd()},err));
   const sub=(name,fn)=>unsubs.push(onSnapshot(C('tg',id,name),s=>{const o={};s.forEach(d=>{const x=d.data();if(x&&x.id)o[x.id]=x});fn(o);upd()},err));
   sub('members',o=>members=o);sub('countries',o=>countries=o);sub('trips',o=>trips=o);sub('cplaces',o=>cplaces=o);sub('cvisits',o=>cvisits=o);sub('cregions',o=>cregions=o);sub('ccities',o=>ccities=o);
+  unsubs.push(onSnapshot(query(C('tg',id,'fgame'),where('w','in',[weekKey(0),weekKey(-1)])),s=>{const o={};s.forEach(d=>{const x=d.data();if(x&&x.id)o[x.id]=x});fgame=o;upd()},err));
+  sub('fweeks',o=>fweeks=o);
 }
 function deadGroup(id,msg){
   if(cur!==id)return;stopTrip();barHeader('Rumbo');
@@ -450,11 +495,12 @@ function renderGroup(full){
   const t=T();
   barHeader(group.name,`<button class="code" id="cp" aria-label="${esc(t.copied)}">${esc(group.code)}</button><button class="code" id="gset" aria-label="${esc(t.gsetH)}" style="font-size:22px;padding:0 12px">⋯</button>`);
   if(full||!$('#gbody')||$('#gbody').dataset.tab!==gtab){
-    $('#app').innerHTML=`<div class="who" id="who"></div><div class="tabs" role="tablist"><button role="tab" data-gtab="map" aria-selected="${gtab==='map'}">${t.tMap}</button><button role="tab" data-gtab="trips" aria-selected="${gtab==='trips'}">${t.tTrips}</button></div><div id="gbody" data-tab="${gtab}"></div>${gtab==='trips'?`<button class="fab" id="newtrip">${t.newTrip}</button>`:''}`;
+    if(mapState&&mapState.stop)mapState.stop();
+    $('#app').innerHTML=`<div class="who" id="who"></div><div class="tabs" role="tablist"><button role="tab" data-gtab="map" aria-selected="${gtab==='map'}">${t.tMap}</button><button role="tab" data-gtab="trips" aria-selected="${gtab==='trips'}">${t.tTrips}</button><button role="tab" data-gtab="game" aria-selected="${gtab==='game'}">${t.tGame}</button></div><div id="gbody" data-tab="${gtab}"></div>${gtab==='trips'?`<button class="fab" id="newtrip">${t.newTrip}</button>`:''}`;
     if(gtab==='map')mapSkeleton();
   }
   $('#who').innerHTML=Object.values(members).sort((a,b)=>a.at-b.at).map(m=>`<button class="chip" ${m.id===me?'id="prof"':''}>${avatar(m.id)}${esc(m.name)}${m.id===me?t.you+' ✎':''}</button>`).join('');
-  if(gtab==='map'){paintMap();mapLists()}else tripsView();
+  if(gtab==='map'){paintMap();mapLists()}else if(gtab==='game')gameView();else tripsView();
   if(sheetKind==='country'&&openSel)countrySheet(openSel);
   if(sheetKind==='gset')groupSheet();
 }
@@ -464,7 +510,8 @@ let atlas=null,mapState=null;
 function mapSkeleton(){
   const t=T();
   $('#gbody').innerHTML=`<div class="chips" id="yf" style="margin-bottom:8px"></div><div class="kpis" id="kpis"></div>
-  <div class="mapbox" id="mapbox"><p class="empty" style="padding:60px 12px">${t.mapLoading}</p></div>
+  <div class="mapmodes"><div class="seg"><button data-mmode="flat" aria-pressed="${mapMode==='flat'}">${t.flat}</button><button data-mmode="globe" aria-pressed="${mapMode==='globe'}">${t.globe}</button></div><button class="fc" data-film>${t.film}</button></div>
+  <div class="mapbox${mapMode==='globe'?' globe':''}" id="mapbox"><p class="empty" style="padding:60px 12px">${t.mapLoading}</p></div>
   <div class="legend"><span><i style="background:var(--vis)"></i>${t.legendV}</span><span><i style="background:var(--pen)"></i>${t.legendP}</span></div>
   <input id="csearch" type="search" placeholder="${esc(t.findCountry)}" autocomplete="off"><div class="sres" id="cres"></div>
   <div id="clists"></div>`;
@@ -477,16 +524,30 @@ async function drawMap(){
     if(!window.d3||!window.topojson)throw new Error('libs');
     if(!Object.keys(NUM2A).length)await loadCountryNames();
     const feats=topojson.feature(atlas,atlas.objects.countries).features.filter(f=>f.id!=='010');
+    if(mapMode==='globe'){drawGlobe(box,feats);return}
     const W=1000,H=520,proj=d3.geoEqualEarth().fitExtent([[6,6],[W-6,H-6]],{type:'FeatureCollection',features:feats}),path=d3.geoPath(proj);
-    box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T().tMap)}"><g id="mg"></g></svg><div class="mapctl"><button data-zoom="in" aria-label="+">+</button><button data-zoom="out" aria-label="−">−</button><button data-zoom="reset" aria-label="⟲">⟲</button></div>`;
+    box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T().tMap)}"><g id="mg"></g></svg><div class="mapctl"><button data-zoom="in" aria-label="+">+</button><button data-zoom="out" aria-label="−">−</button><button data-zoom="reset" aria-label="⟲">⟲</button></div><div class="film" id="film"></div>`;
     const svg=d3.select(box).select('svg'),g=svg.select('#mg');
     g.selectAll('path').data(feats).join('path').attr('d',path).attr('data-cc',f=>NUM2A[f.id]||'').on('click',(ev,f)=>{const cc=NUM2A[f.id];if(cc)countrySheet(cc)});
     g.append('g').attr('id','dots').style('pointer-events','none');
     const zoom=d3.zoom().scaleExtent([1,14]).translateExtent([[0,0],[W,H]]).on('zoom',ev=>{g.attr('transform',ev.transform);g.selectAll('#dots circle').attr('r',3.2/ev.transform.k).attr('stroke-width',1.2/ev.transform.k)});
     svg.call(zoom).on('dblclick.zoom',null);
-    mapState={svg,zoom,proj,g};
+    mapState={svg,zoom,proj,g,mode:'flat'};
     paintMap();
   }catch(e){console.error(e);box.innerHTML=`<p class="empty" style="padding:60px 12px">${T().mapErr}</p>`}
+}
+function drawGlobe(box,feats){
+  const W=600,H=600,R=288,proj=d3.geoOrthographic().scale(R).translate([W/2,H/2]).rotate(globeRot).clipAngle(90),path=d3.geoPath(proj),grat=d3.geoGraticule10();
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T().globe)}"><circle class="ocean" cx="${W/2}" cy="${H/2}" r="${R}"/><path id="grat" class="grat"/><g id="mg"></g></svg><div class="mapctl"><button data-zoom="in" aria-label="+">+</button><button data-zoom="out" aria-label="−">−</button><button data-zoom="reset" aria-label="⟲">⟲</button></div><div class="film" id="film"></div>`;
+  const svg=d3.select(box).select('svg'),g=svg.select('#mg');
+  g.selectAll('path').data(feats).join('path').attr('data-cc',f=>NUM2A[f.id]||'').on('click',(ev,f)=>{const cc=NUM2A[f.id];if(cc)countrySheet(cc)});
+  g.append('g').attr('id','dots').style('pointer-events','none');
+  const redraw=()=>{const s=proj.scale();svg.select('.ocean').attr('r',s);svg.select('#grat').attr('d',path(grat));g.selectAll('path[data-cc]').attr('d',path);paintDots()};
+  let spin=matchMedia('(prefers-reduced-motion: reduce)').matches?null:d3.timer(()=>{const r=proj.rotate();proj.rotate([r[0]+.12,r[1]]);globeRot=proj.rotate();redraw()});
+  const stop=()=>{if(spin){spin.stop();spin=null}};
+  svg.call(d3.drag().on('start',stop).on('drag',ev=>{const r=proj.rotate(),k=75/proj.scale();proj.rotate([r[0]+ev.dx*k,Math.max(-85,Math.min(85,r[1]-ev.dy*k))]);globeRot=proj.rotate();redraw()}));
+  mapState={svg,proj,g,mode:'globe',redraw,stop,R};
+  redraw();paintMap();
 }
 function visitedSpots(){
   const out=Object.values(cplaces).filter(x=>x.lat!=null).map(x=>({...x,src:'p'}));
@@ -494,9 +555,10 @@ function visitedSpots(){
   return out;
 }
 function paintDots(){
-  if(!mapState||!mapState.g)return;const {proj,g}=mapState,k=(d3.zoomTransform(mapState.svg.node()).k)||1;
+  if(!mapState||!mapState.g)return;const {proj,g}=mapState,k=mapState.mode==='globe'?1:((d3.zoomTransform(mapState.svg.node()).k)||1);
   const spots=yearF?visitedSpots().filter(s=>s.year===yearF):visitedSpots().concat(Object.values(ccities).filter(c=>c.lat!=null));
-  g.select('#dots').selectAll('circle').data(spots,d=>d.id).join('circle').attr('cx',d=>proj([d.lon,d.lat])[0]).attr('cy',d=>proj([d.lon,d.lat])[1]).attr('r',3.2/k).attr('fill','#e4572e').attr('stroke','#fff').attr('stroke-width',1.2/k);
+  const vis=mapState.mode==='globe'?(()=>{const r=proj.rotate(),c=[-r[0],-r[1]];return d=>d3.geoDistance([d.lon,d.lat],c)<Math.PI/2-.02})():()=>true;
+  g.select('#dots').selectAll('circle').data(spots.filter(vis),d=>d.id).join('circle').attr('cx',d=>proj([d.lon,d.lat])[0]).attr('cy',d=>proj([d.lon,d.lat])[1]).attr('r',3.2/k).attr('fill','#e4572e').attr('stroke','#fff').attr('stroke-width',1.2/k);
 }
 const CONT={};Object.entries({
  AF:'DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU YT MA MZ NA NE NG RE RW SH ST SN SC SL SO ZA SS SD TZ TG TN UG EH ZM ZW',
@@ -522,6 +584,7 @@ function yearCountries(y){
 }
 function paintMap(){
   paintDots();
+  if(film){document.querySelectorAll('#mg path').forEach(p=>p.setAttribute('class',film.set.has(p.dataset.cc)?'v':''));return}
   const yf=$('#yf');if(yf){const ys=allYears();if(yearF&&!ys.includes(yearF))yearF='';yf.innerHTML=ys.length?`<button class="fc" data-yf="" aria-pressed="${!yearF}">${T().allYears}</button>${ys.map(y=>`<button class="fc" data-yf="${y}" aria-pressed="${yearF===y}">${y}</button>`).join('')}`:''}
   if(yearF){const ys=yearCountries(yearF);
     document.querySelectorAll('#mg path').forEach(p=>{const cc=p.dataset.cc;p.setAttribute('class',(ys.has(cc)?'v':'')+(openSel&&cc===openSel?' sel':''))});
@@ -689,22 +752,22 @@ async function markCountry(cc,s){
 }
 
 /* ---------- viajes ---------- */
-function tripStatus(x){if(x.done)return'past';const td=today();if(x.start&&x.end&&td>=x.start&&td<=x.end)return'now';if(x.start&&td<x.start)return'next';return'past'}
+function tripStatus(x){if(x.done)return'past';if(!x.start)return'next';const td=today();if(x.start&&x.end&&td>=x.start&&td<=x.end)return'now';if(x.start&&td<x.start)return'next';return'past'}
 function tripCard(x){
   const t=T(),st=tripStatus(x);
   let right='';
-  if(st==='next'){const n=daysBetween(today(),x.start);right=`<span class="cd">${n}<small>${t.daysLeft}</small></span>`}
+  if(st==='next'&&x.start){const n=daysBetween(today(),x.start);right=`<span class="cd">${n}<small>${t.daysLeft}</small></span>`}
   else if(st==='now'){const n=daysBetween(x.start,today())+1,tot=daysBetween(x.start,x.end)+1;right=`<span class="cd" style="color:var(--vis)">${n}/${tot}</span>`}
-  return `<button class="trip" data-trip="${esc(x.id)}"><span class="tf">${flag(x.cc)}</span><span style="flex:1"><b>${esc(x.name)}</b><span class="mut">${esc(x.dest||'')} · ${fmtD(x.start)} – ${fmtD(x.end,{day:'numeric',month:'short',year:'numeric'})}</span></span>${right}</button>`;
+  return `<button class="trip" data-trip="${esc(x.id)}"><span class="tf">${flag(x.cc)}</span><span style="flex:1"><b>${esc(x.name)}</b><span class="mut">${esc(x.dest||'')} · ${x.start?`${fmtD(x.start)} – ${fmtD(x.end,{day:'numeric',month:'short',year:'numeric'})}`:t.noDates}</span></span>${right}</button>`;
 }
 function tripsView(){
   const t=T(),all=Object.values(trips);
-  const now=all.filter(x=>tripStatus(x)==='now').sort((a,b)=>a.start.localeCompare(b.start)),next=all.filter(x=>tripStatus(x)==='next').sort((a,b)=>a.start.localeCompare(b.start)),past=all.filter(x=>tripStatus(x)==='past').sort((a,b)=>String(b.start).localeCompare(String(a.start)));
+  const now=all.filter(x=>tripStatus(x)==='now').sort((a,b)=>a.start.localeCompare(b.start)),next=all.filter(x=>tripStatus(x)==='next').sort((a,b)=>String(a.start||'9999').localeCompare(String(b.start||'9999'))),past=all.filter(x=>tripStatus(x)==='past').sort((a,b)=>String(b.start).localeCompare(String(a.start)));
   if(!all.length){$('#gbody').innerHTML=`<p class="empty">${t.noTrips}</p>`;return}
   const h=now[0]||next[0],rest=[...now,...next].filter(x=>x!==h);
   let hero='';
-  if(h){const st=tripStatus(h),big=st==='next'?daysBetween(today(),h.start):`${daysBetween(h.start,today())+1}/${daysBetween(h.start,h.end)+1}`;
-    hero=`<button class="nexthero" data-trip="${esc(h.id)}" id="nh" style="background-image:${grad2(h.dest)}"><span class="nhl">${st==='now'?t.nowTrip:t.nextTrip}</span><span class="nhb"><span class="nhd"><span style="font-size:30px">${flag(h.cc)}</span><b>${esc(h.dest)}</b><span>${fmtD(h.start,{day:'numeric',month:'long'})} – ${fmtD(h.end,{day:'numeric',month:'long',year:'numeric'})}</span></span><span class="nhc">${big}<small>${st==='next'?t.daysLeft:''}</small></span></span></button>`;
+  if(h){const st=tripStatus(h),big=!h.start?'':st==='next'?daysBetween(today(),h.start):`${daysBetween(h.start,today())+1}/${daysBetween(h.start,h.end)+1}`;
+    hero=`<button class="nexthero" data-trip="${esc(h.id)}" id="nh" style="background-image:${grad2(h.dest)}"><span class="nhl">${st==='now'?t.nowTrip:t.nextTrip}</span><span class="nhb"><span class="nhd"><span style="font-size:30px">${flag(h.cc)}</span><b>${esc(h.dest)}</b><span>${h.start?`${fmtD(h.start,{day:'numeric',month:'long'})} – ${fmtD(h.end,{day:'numeric',month:'long',year:'numeric'})}`:t.noDates}</span></span><span class="nhc">${big}<small>${st==='next'&&h.start?t.daysLeft:''}</small></span></span></button>`;
     wiki(h.dest,h.cc).then(w=>{const el=$('#nh');if(el&&w&&w.img)el.style.backgroundImage=`linear-gradient(180deg,#0000 30%,#000a),url("${w.img}")`})}
   $('#gbody').innerHTML=`${hero}${rest.length?`<div class="sec">${t.otherTrips}</div>${rest.map(tripCard).join('')}`:''}${past.length?`<div class="sec">${t.past}</div>${past.map(tripCard).join('')}`:''}`;
 }
@@ -733,10 +796,9 @@ function tripSheet(x){
   <form id="fTrip" data-id="${x?esc(x.id):''}" style="display:grid;gap:12px;margin-top:10px" autocomplete="off">
     <div id="dest">${destHtml()}</div>
     <div class="lbl">${t.whenGo}</div>
-    <div class="row" style="margin-top:-6px"><label class="lbl" style="flex:1">${t.from}<input id="ts" type="date" required value="${esc(x?x.start:'')}"></label><label class="lbl" style="flex:1">${t.to}<input id="te" type="date" required value="${esc(x?x.end:'')}"></label></div>
+    <div class="row" style="margin-top:-6px"><label class="lbl" style="flex:1">${t.from}<input id="ts" type="date" value="${esc(x?x.start:'')}"></label><label class="lbl" style="flex:1">${t.to}<input id="te" type="date" value="${esc(x?x.end:'')}"></label></div>
     <div class="chips" style="margin-top:-4px">${t.durs.map((d,i)=>`<button type="button" class="fc" data-dur="${[2,6,13][i]}">${d}</button>`).join('')}</div>
     <label class="lbl">${t.nameOpt}<input id="tn" maxlength="50" placeholder="${esc(t.tripNamePh)}" value="${esc(x?x.name:'')}"></label>
-    ${x?`<label class="lbl">${t.currency}<select id="tc">${CURS.map(c=>`<option ${(x.cur||'EUR')===c?'selected':''}>${c}</option>`).join('')}</select></label>`:''}
     <button class="btn">${x?t.save:t.createTrip}</button>
     ${x?`<button type="button" class="ghost" data-deltrip>${t.delTrip}</button>`:''}
     <button type="button" class="ghost" data-close>${t.cancel}</button>
@@ -762,9 +824,9 @@ async function saveTrip(f){
   const t=T(),s=$('#ts').value,e=$('#te').value;
   if(!geoSel||!geoSel.cc){toast(t.chooseDest);$('#td')&&$('#td').focus();return}
   const name=$('#tn').value.trim()||(geoSel.name+(s?' '+s.slice(0,4):''));
-  if(!s||!e||e<s){toast(t.datesErr);return}
+  if((s&&e&&e<s)||(!s&&e)){toast(t.datesErr);return}
   const id=f.dataset.id||rid(),old=trips[id]||{};
-  const x={...old,id,name,dest:geoSel.name,cc:geoSel.cc,lat:geoSel.lat,lon:geoSel.lon,start:s,end:e,cur:$('#tc')?$('#tc').value:(old.cur||CURMAP[geoSel.cc]||'EUR'),by:old.by||me,at:old.at||Date.now()};
+  const x={...old,id,name,dest:geoSel.name,cc:geoSel.cc,lat:geoSel.lat,lon:geoSel.lon,start:s||'',end:s?(e||s):'',cur:old.cur||CURMAP[geoSel.cc]||'EUR',by:old.by||me,at:old.at||Date.now()};
   try{
     await setDoc(D('tg',cur,'trips',id),x);
     if(!countries[x.cc])setDoc(D('tg',cur,'countries',x.cc),{id:x.cc,s:tripStatus(x)==='past'?'v':'p',by:me,at:Date.now()}).catch(()=>{});
@@ -792,9 +854,9 @@ function renderTrip(full){
   barHeader(trip.name,`<button class="code" data-edittrip aria-label="${esc(t.editTrip)}">✎</button>`);
   if(full||!$('#tbody')||$('#tbody').dataset.tab!==ttab){
     const st=tripStatus(trip);let sub='';
-    if(st==='next')sub=t.inDays(daysBetween(today(),trip.start));else if(st==='now')sub=t.dayN(daysBetween(trip.start,today())+1,daysBetween(trip.start,trip.end)+1);else sub=t.ended;
-    $('#app').innerHTML=`<div class="thero"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:44px">${flag(trip.cc)}</span><div><h3>${esc(trip.dest)}</h3><div class="mut">${fmtD(trip.start,{weekday:'short',day:'numeric',month:'short'})} – ${fmtD(trip.end,{weekday:'short',day:'numeric',month:'short',year:'numeric'})} · <b style="color:var(--acc)">${esc(sub)}</b></div></div></div><div class="wx" id="wx"></div></div>
-    <div class="tabs" role="tablist">${[['info',t.tInfo],['plan',t.tPlan],['near',t.tNear],['exp',t.tExp],['book',t.tBook],['bag',t.tBag]].map(([k,n])=>`<button role="tab" data-ttab="${k}" aria-selected="${ttab===k}">${n}</button>`).join('')}</div>
+    if(!trip.start)sub=trip.done?t.ended:t.noDates;else if(st==='next')sub=t.inDays(daysBetween(today(),trip.start));else if(st==='now')sub=t.dayN(daysBetween(trip.start,today())+1,daysBetween(trip.start,trip.end)+1);else sub=t.ended;
+    $('#app').innerHTML=`<div class="thero"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:44px">${flag(trip.cc)}</span><div><h3>${esc(trip.dest)}</h3><div class="mut">${trip.start?`${fmtD(trip.start,{weekday:'short',day:'numeric',month:'short'})} – ${fmtD(trip.end,{weekday:'short',day:'numeric',month:'short',year:'numeric'})} · `:''}<b style="color:var(--acc)">${esc(sub)}</b></div></div></div><div class="wx" id="wx"></div></div>
+    <div class="tabs" role="tablist">${[['info',t.tInfo],['plan',t.tPlan],['near',t.tNear],['book',t.tBook],['bag',t.tBag]].map(([k,n])=>`<button role="tab" data-ttab="${k}" aria-selected="${ttab===k}">${n}</button>`).join('')}</div>
     <div id="tbody" data-tab="${ttab}"></div>${ttab!=='near'&&ttab!=='info'?`<button class="fab" id="tadd">＋</button>`:''}`;
     weather();
     if(ttab==='near'){nearView();return}
@@ -811,8 +873,10 @@ function infoView(){
   let curTxt='';try{if(cy)curTxt=new Intl.DisplayNames([LOC[LANG]],{type:'currency'}).of(cy)+` (${cy})`}catch(e){curTxt=cy||''}
   const fin=trip.done?`<div class="place" style="background:var(--soft)"><span class="ic">🏁</span><span class="tx"><b>${t.finished}</b></span><button class="ghost" data-reopen>${t.reopen}</button></div>`
     :`<button class="btn" data-finish style="width:100%;background:var(--vis)">🏁 ${t.finish}</button>`;
-  const ess=[ `🪪 ${DNIX.has(cc)?t.docDni:t.docPass}`, EUX.has(cc)?`💳 ${t.ehic}`:`🏥 ${t.insurance}`, curTxt?`💶 ${t.curL}: ${esc(curTxt)}`:'', EUX.has(cc)?`🚨 ${t.emerg}`:'' ].filter(Boolean);
-  el.innerHTML=`${fin}
+  const cp=trip.lat!=null?`<button class="ghost" data-compass style="width:100%;margin-top:8px">${t.compass}</button>`:'';
+  const pc=`<button class="btn" data-postcard style="width:100%;margin-top:8px;background:#5e2c74">${t.postcard}</button>`;
+  const ess=[ `🪪 ${DNIX.has(cc)?t.docDni:t.docPass}`, EUX.has(cc)?`💳 ${t.ehic}`:`🏥 ${t.insurance}`, EUX.has(cc)?`🚨 ${t.emerg}`:'' ].filter(Boolean);
+  el.innerHTML=`${fin}${pc}${cp}
   <div class="sec">${t.aboutH}</div><div id="wk">${w===undefined?`<p class="mut">${t.loading}</p>`:wikiHtml(w)}</div>
   <div class="sec">${t.mustSee}</div><div id="must">${mustHtml()}</div>
   <div class="sec">${t.essH}</div>
@@ -849,7 +913,7 @@ async function finishTrip(done){
   try{
     await setDoc(D('tg',cur,'trips',tr.id),{done},{merge:true});
     if(done){
-      await setDoc(D('tg',cur,'cvisits',vid),{id:vid,cc:tr.cc,year:String(tr.start||'').slice(0,4),note:tr.name,trip:tr.id,by:me,at:Date.now()});
+      await setDoc(D('tg',cur,'cvisits',vid),{id:vid,cc:tr.cc,year:String(tr.start||'').slice(0,4)||String(new Date().getFullYear()),note:tr.name,trip:tr.id,by:me,at:Date.now()});
       if(!countries[tr.cc]||countries[tr.cc].s!=='v')await setDoc(D('tg',cur,'countries',tr.cc),{id:tr.cc,s:'v',by:me,at:Date.now()});
       toast(t.finishedToast);
     }else await deleteDoc(D('tg',cur,'cvisits',vid)).catch(()=>{});
@@ -860,11 +924,159 @@ async function addEssentials(){
   const list=[DNIX.has(cc)?t.docDni:t.docPass,EUX.has(cc)?t.ehic:t.insurance,...t.baseBag].filter(x=>!have.has(norm(x)));
   try{for(const text of list){const id=rid();await setDoc(TP('tasks',id),{id,kind:'bag',text,who:'',done:false,by:me,at:Date.now()})}toast(t.essAdded)}catch(e){toast(t.errSave)}
 }
+/* ---------- postal ---------- */
+let pcMsg='',pcTimer=null,pcBlob=null;
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+async function postcardSheet(){
+  const t=T();if(!pcMsg)pcMsg=t.defMsg;openSheet('postcard');
+  $('#panel').innerHTML=`<div class="grab"></div><h3>${t.postH}</h3>
+  <div class="pcwrap"><canvas id="pc" width="1200" height="800" aria-label="${esc(t.postH)}"></canvas><img id="pcimg" alt="${esc(t.postH)}"><p class="mut" id="pcmsg" style="text-align:center;margin:8px 0">${t.postMaking}</p></div>
+  <textarea id="pctx" rows="2" maxlength="90" placeholder="${esc(t.msgPh)}" style="margin-top:8px">${esc(pcMsg)}</textarea>
+  <div style="display:grid;gap:8px;margin-top:10px"><button class="btn" data-pcshare>${t.share}</button><p class="mut" style="margin:0">${t.saveTip}</p><button class="ghost" data-close>${t.close}</button></div>`;
+  await drawPostcard();
+}
+async function drawPostcard(){
+  const cv=$('#pc');if(!cv||!trip)return;const t=T(),x=cv.getContext('2d'),W=1200,H=800;
+  try{await Promise.all([document.fonts.load('120px Anton'),document.fonts.load('56px Caveat'),document.fonts.load('700 26px "DM Sans"')])}catch(e){}
+  const w=await wiki(trip.dest,trip.cc);let im=null;
+  if(w&&w.img){const big=w.img.replace(/\/(\d+)px-([^/]+)$/,'/1280px-$2');try{im=await loadImg(big)}catch(e){try{im=await loadImg(w.img)}catch(e2){im=null}}}
+  if(!$('#pc'))return;
+  // fondo
+  if(im){const s=Math.max(W/im.naturalWidth,H/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;x.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih)}
+  else{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b2a6b');g.addColorStop(.55,'#d1495b');g.addColorStop(1,'#f79256');x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.fillStyle='#ffd166';x.beginPath();x.arc(W*.7,H*.62,120,0,7);x.fill();x.fillStyle='#127a87';x.fillRect(0,H*.66,W,H*.34)}
+  let g=x.createLinearGradient(0,0,0,H*.45);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H*.45);
+  g=x.createLinearGradient(0,H*.55,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.7)');x.fillStyle=g;x.fillRect(0,H*.55,W,H*.45);
+  // borde blanco de postal
+  x.strokeStyle='#fff';x.lineWidth=18;x.strokeRect(9,9,W-18,H-18);
+  x.setLineDash([2,10]);x.lineWidth=2;x.strokeStyle='rgba(255,255,255,.7)';x.strokeRect(30,30,W-60,H-60);x.setLineDash([]);
+  // título
+  x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=18;x.fillStyle='#fff';x.textBaseline='alphabetic';
+  x.font='700 30px "DM Sans", sans-serif';x.fillText(t.greet.toUpperCase(),64,104);
+  let size=150;const dest=String(trip.dest||'').toUpperCase();x.font=`${size}px Anton, Impact, sans-serif`;
+  while(x.measureText(dest).width>W-420&&size>60){size-=6;x.font=`${size}px Anton, Impact, sans-serif`}
+  x.fillStyle='#ffd166';x.fillText(dest,60,104+size*.95);x.lineWidth=3;x.strokeStyle='rgba(0,0,0,.25)';x.strokeText(dest,60,104+size*.95);
+  x.shadowBlur=0;
+  // sello (en un lienzo aparte para recortar los bordes)
+  const sx=W-250,sy=56,sw=170,sh=210,yr=String(trip.start||'').slice(0,4)||String(new Date().getFullYear());
+  const sc=document.createElement('canvas');sc.width=sw;sc.height=sh;const s2=sc.getContext('2d');
+  s2.fillStyle='#fff';s2.fillRect(0,0,sw,sh);s2.globalCompositeOperation='destination-out';
+  for(let i=0;i<=sw;i+=17){s2.beginPath();s2.arc(i,0,6,0,7);s2.fill();s2.beginPath();s2.arc(i,sh,6,0,7);s2.fill()}
+  for(let j=0;j<=sh;j+=17){s2.beginPath();s2.arc(0,j,6,0,7);s2.fill();s2.beginPath();s2.arc(sw,j,6,0,7);s2.fill()}
+  s2.globalCompositeOperation='source-over';s2.strokeStyle='#e4572e';s2.lineWidth=3;s2.strokeRect(14,14,sw-28,sh-28);
+  s2.textAlign='center';s2.font='86px serif';s2.fillStyle='#000';s2.fillText(flag(trip.cc),sw/2,112);
+  s2.font='26px Anton, Impact, sans-serif';s2.fillStyle='#0b3954';s2.fillText('RUMBO',sw/2,158);
+  s2.font='700 22px "DM Sans", sans-serif';s2.fillStyle='#e4572e';s2.fillText(yr,sw/2,186);
+  x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=14;x.translate(sx+sw/2,sy+sh/2);x.rotate(.06);x.drawImage(sc,-sw/2,-sh/2);x.restore();
+  // matasellos
+  x.save();x.translate(sx-40,sy+170);x.rotate(-.25);x.strokeStyle='rgba(30,30,40,.55)';x.lineWidth=4;
+  x.beginPath();x.arc(0,0,62,0,7);x.stroke();x.beginPath();x.arc(0,0,48,0,7);x.stroke();
+  x.font='700 16px "DM Sans", sans-serif';x.fillStyle='rgba(30,30,40,.6)';x.textAlign='center';x.fillText(String(cname(trip.cc)).toUpperCase().slice(0,14),0,-6);x.fillText(yr,0,16);
+  for(let i=0;i<4;i++){x.beginPath();for(let k=0;k<=160;k+=10)x.lineTo(70+k,-30+i*20+Math.sin(k/16)*6);x.stroke()}
+  x.restore();x.textAlign='left';
+  // mensaje + firma
+  const msg=(($('#pctx')||{}).value||pcMsg||'').trim();
+  x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=12;x.fillStyle='#fff';x.font='700 56px Caveat, cursive';
+  const words=msg.split(/\s+/);let line='',lines=[];for(const wd of words){const tt=line?line+' '+wd:wd;if(x.measureText(tt).width>W-140&&line){lines.push(line);line=wd}else line=tt}if(line)lines.push(line);lines=lines.slice(0,2);
+  const names=Object.values(members).sort((a,b)=>a.at-b.at).map(m=>m.name).filter(Boolean);
+  let sig='';try{sig=new Intl.ListFormat(LOC[LANG],{style:'long',type:'conjunction'}).format(names.slice(0,5))}catch(e){sig=names.slice(0,5).join(', ')}
+  const base=H-70-(sig?52:0);lines.forEach((l,i)=>x.fillText(l,64,base-(lines.length-1-i)*60));
+  if(sig){x.font='600 40px Caveat, cursive';x.fillStyle='#ffd166';x.fillText('— '+sig,64,H-62)}
+  x.shadowBlur=0;
+  // a imagen
+  try{pcBlob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));const url=URL.createObjectURL(pcBlob),img=$('#pcimg');if(img){if(img.dataset.u)URL.revokeObjectURL(img.dataset.u);img.dataset.u=url;img.src=url}if($('#pcmsg'))$('#pcmsg').textContent=''}
+  catch(e){pcBlob=null;if($('#pcmsg'))$('#pcmsg').textContent=''}
+}
+async function sharePostcard(){
+  const t=T();if(!pcBlob){toast(t.shareErr);return}
+  const f=new File([pcBlob],`postal-${norm(trip.dest).replace(/ /g,'-')||'rumbo'}.jpg`,{type:'image/jpeg'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:t.greet+' '+trip.dest});else toast(t.shareErr)}
+  catch(e){if(e&&e.name!=='AbortError')toast(t.shareErr)}
+}
+/* ---------- película ---------- */
+async function playFilm(){
+  if(film)return;const fy=firstYears(),ys=[...new Set(Object.values(fy))].sort();if(!ys.length){toast(T().filmNone);return}
+  yearF='';film={set:new Set()};paintMap();
+  for(const y of ys){if(!film)return;Object.entries(fy).forEach(([cc,v])=>{if(v<=y)film.set.add(cc)});paintMap();
+    const el=$('#film');if(el){el.innerHTML=`<b>${y}</b><span>${film.set.size} ${esc(T().countries)}</span>`;el.classList.add('on')}
+    await new Promise(r=>setTimeout(r,1100))}
+  await new Promise(r=>setTimeout(r,1300));film=null;const el=$('#film');if(el)el.classList.remove('on');paintMap();mapLists();
+}
+/* ---------- juego de banderas ---------- */
+function mondayOf(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function weekKey(off){const m=mondayOf(new Date());m.setDate(m.getDate()+7*off);return ymd(m)}
+function seeded(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+let fq=null;
+function todayFlag(){
+  const k=me+'|'+today()+'|'+cur;if(fq&&fq.k===k)return fq;
+  const pool=Object.keys(CONT).filter(c=>CONT[c]!=='AN'&&CN[c]).sort();if(pool.length<10)return null;
+  const r=seeded(k),cc=pool[Math.floor(r()*pool.length)],same=pool.filter(c=>c!==cc&&CONT[c]===CONT[cc]),src=same.length>=3?same:pool.filter(c=>c!==cc);
+  const opts=new Set([cc]);while(opts.size<4)opts.add(src[Math.floor(r()*src.length)]);
+  const arr=[...opts];for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+  fq={k,cc,opts:arr};return fq;
+}
+function weekScores(w){const s={};Object.values(fgame).filter(x=>x.w===w).forEach(x=>{s[x.u]=s[x.u]||{p:0,days:{}};if(x.ok)s[x.u].p++;s[x.u].days[x.d]=x.ok?'ok':'ko'});return s}
+function gameView(){
+  const t=T(),el=$('#gbody');if(!el)return;
+  const td=today(),wk=weekKey(0),pw=weekKey(-1),mine=fgame[`${td}_${me}`],q=todayFlag();
+  let card;
+  if(!q)card=`<p class="empty">${t.loading}</p>`;
+  else if(mine)card=`<div class="gcard"><div class="flagq">${flag(mine.cc)}</div><p class="gres ${mine.ok?'ok':'ko'}">${mine.ok?'✓ '+t.right:'✗ '+t.wrong} ${esc(t.wasX(cname(mine.cc)))}</p><p class="mut" style="text-align:center;margin:0">${t.comeBack}</p></div>`;
+  else card=`<div class="gcard"><p class="lbl" style="text-align:center;margin:0">${t.gameQ}</p><div class="flagq">${flag(q.cc)}</div><div class="opts">${q.opts.map(c=>`<button data-fans="${c}">${esc(cname(c))}</button>`).join('')}</div></div>`;
+  const mon=mondayOf(new Date()),days=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(d.getDate()+i);return ymd(d)});
+  const left=6-((new Date().getDay()+6)%7);
+  const sc=weekScores(wk),ms=Object.values(members).sort((a,b)=>((sc[b.id]||{}).p||0)-((sc[a.id]||{}).p||0)||a.at-b.at);
+  const lw=weekScores(pw),best=Math.max(0,...Object.values(lw).map(x=>x.p)),winners=best?Object.keys(lw).filter(u=>lw[u].p===best&&members[u]):[];
+  const adm=group.by===me,season=group.season||1;
+  if(winners.length&&!fweeks[pw]&&Object.keys(lw).length)setDoc(D('tg',cur,'fweeks',pw),{id:pw,s:season,winners,p:best,at:Date.now()}).catch(()=>{});
+  const wins={};Object.values(fweeks).filter(x=>(x.s||1)===season).forEach(x=>(x.winners||[]).forEach(u=>wins[u]=(wins[u]||0)+1));
+  const champs=Object.keys(wins).filter(u=>wins[u]>=5&&members[u]);
+  const champ=`<div class="champ"><div class="champh"><b>🏆 ${t.champH}</b><span class="mut">${esc(t.seasonN(season))} · ${t.champRule}</span></div>
+    ${champs.length?`<div class="winner" style="margin:8px 0">👑 <b>${esc(t.champion(champs.map(nameOf).join(' · ')))}</b></div>${adm?`<button class="ghost" data-newseason style="width:100%">${t.newSeason}</button>`:''}`:''}
+    ${Object.values(members).sort((a,b)=>(wins[b.id]||0)-(wins[a.id]||0)||a.at-b.at).map(m=>`<div class="cw">${avatar(m.id)}<span style="flex:1">${esc(m.name)}</span><span class="cups">${[0,1,2,3,4].map(i=>`<i class="${i<(wins[m.id]||0)?'on':''}">🏆</i>`).join('')}</span></div>`).join('')}</div>`;
+  el.innerHTML=`${winners.length?`<div class="winner">🏆 <span><span class="mut" style="color:#fff9">${t.lastWinner}</span><br><b>${winners.map(u=>esc(nameOf(u))).join(' · ')}</b> · ${best} ${t.pts}</span></div>`:''}
+  ${card}
+  ${champ}
+  <div class="prize"><div><span class="lbl">🎁 ${t.prizeH}</span><br>${group.prize?esc(group.prize):`<span class="mut">${t.noPrize}</span>`}</div>${adm?`<button class="ghost" data-setprize>${t.setPrize}</button>`:''}</div>
+  <div class="sec">${t.weekH}</div><p class="mut" style="margin:-6px 0 8px">${esc(t.weekEnds(left))}</p>
+  <div class="rank head"><span style="flex:1"></span><span class="wdots">${days.map(d=>`<i class="lt">${esc(parseD(d).toLocaleDateString(LOC[LANG],{weekday:'narrow'}))}</i>`).join('')}</span><span style="width:46px"></span></div>
+  ${ms.map((m,i)=>{const s=sc[m.id]||{p:0,days:{}};return `<div class="rank"><span class="pos">${s.p?i+1:'–'}</span>${avatar(m.id)}<span style="flex:1">${esc(m.name)}${m.id===me?t.you:''}</span><span class="wdots">${days.map(d=>`<i class="${s.days[d]||''}${d===td?' td':''}"></i>`).join('')}</span><b>${s.p} <small>${t.pts}</small></b></div>`}).join('')}
+  ${Object.keys(sc).length?'':`<p class="mut">${t.noPlays}</p>`}`;
+}
+async function answerFlag(ans){
+  const q=todayFlag();if(!q)return;const td=today(),id=`${td}_${me}`;if(fgame[id])return;
+  try{await setDoc(D('tg',cur,'fgame',id),{id,u:me,d:td,w:weekKey(0),cc:q.cc,a:ans,ok:ans===q.cc,at:Date.now()})}catch(e){toast(T().errSave)}
+}
+function prizeSheet(){
+  const t=T();openSheet('prize');
+  $('#panel').innerHTML=`<div class="grab"></div><h3>🎁 ${t.prizeH}</h3><form id="fPrize" style="display:grid;gap:10px;margin-top:10px" autocomplete="off"><input id="pz" maxlength="90" placeholder="${esc(t.prizePh)}" value="${esc(group.prize||'')}"><button class="btn">${t.save}</button><button type="button" class="ghost" data-close>${t.cancel}</button></form>`;
+}
+/* ---------- brújula ---------- */
+let compassOff=null;
+const toRad=d=>d*Math.PI/180;
+function bearingTo(a,b,c,d){const y=Math.sin(toRad(d-b))*Math.cos(toRad(c)),x=Math.cos(toRad(a))*Math.sin(toRad(c))-Math.sin(toRad(a))*Math.cos(toRad(c))*Math.cos(toRad(d-b));return (Math.atan2(y,x)*180/Math.PI+360)%360}
+function kmTo(a,b,c,d){const s=Math.sin(toRad(c-a)/2)**2+Math.cos(toRad(a))*Math.cos(toRad(c))*Math.sin(toRad(d-b)/2)**2;return 12742*Math.asin(Math.sqrt(s))}
+async function compassSheet(){
+  const t=T(),tr=trip;if(!tr||tr.lat==null)return;openSheet('compass');
+  $('#panel').innerHTML=`<div class="grab"></div><h3>${t.compassH}</h3>
+  <div class="compass"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" class="cring"/>${[0,90,180,270].map(a=>`<line x1="100" y1="12" x2="100" y2="22" transform="rotate(${a} 100 100)" class="ctick"/>`).join('')}<text x="100" y="40" text-anchor="middle" class="cn">N</text><g id="carrow"><path d="M100 46 L120 128 L100 114 L80 128 Z" fill="#e4572e"/><circle cx="100" cy="100" r="6" fill="var(--ink)"/></g></svg></div>
+  <p class="cdist" id="cdist">…</p><p class="mut" id="chint" style="text-align:center">${t.compassHint}</p>
+  <button class="ghost" data-close style="width:100%">${t.close}</button>`;
+  let pos=null,head=null;
+  const upd=()=>{if(!pos)return;const b=bearingTo(pos.lat,pos.lon,tr.lat,tr.lon),km=kmTo(pos.lat,pos.lon,tr.lat,tr.lon);
+    const el=$('#cdist');if(el)el.innerHTML=`<b>${Math.round(km).toLocaleString(LOC[LANG])} km</b>${esc(t.toDest(tr.dest))}`;
+    const a=$('#carrow');if(a)a.setAttribute('transform',`rotate(${(head==null?b:b-head).toFixed(1)} 100 100)`)};
+  const onOri=e=>{const h=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null);if(h!=null){head=h;upd()}};
+  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')throw 0}
+    addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri)}catch(e){const h=$('#chint');if(h)h.textContent=t.compassNoPerm}
+  const wid=navigator.geolocation?navigator.geolocation.watchPosition(p=>{pos={lat:p.coords.latitude,lon:p.coords.longitude};upd()},()=>{const el=$('#cdist');if(el)el.textContent=t.geoErr},{maximumAge:30000,timeout:15000}):null;
+  compassOff=()=>{if(wid!=null)navigator.geolocation.clearWatch(wid);removeEventListener('deviceorientationabsolute',onOri);removeEventListener('deviceorientation',onOri)};
+}
 let wxCache={};
 async function weather(){
   const el=$('#wx');if(!el||!trip)return;
   const td=today(),lim=ymd(new Date(Date.now()+15*864e5));
-  if(trip.end<td||trip.start>lim||trip.lat==null)return;
+  if(!trip.start||trip.end<td||trip.start>lim||trip.lat==null)return;
   const key=trip.lat+','+trip.lon;
   try{
     let d=wxCache[key];
@@ -877,18 +1089,18 @@ async function weather(){
 function tripDays(){const out=[];let d=parseD(trip.start);const e=parseD(trip.end);for(let i=0;d&&d<=e&&i<60;i++){out.push(ymd(d));d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)}return out}
 const mapsLink=(lat,lon,name)=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name?name:'')}${name?'%20':''}${lat},${lon}`;
 function planView(){
-  const t=T(),days=tripDays(),by={};Object.values(items).forEach(i=>(by[i.day]=by[i.day]||[]).push(i));
+  const t=T(),days=trip.start?tripDays():[''],by={};Object.values(items).forEach(i=>(by[i.day||'']=by[i.day||'']||[]).push(i));
   const pl=Object.values(places).sort((a,b)=>a.at-b.at);
   $('#tbody').innerHTML=days.map(d=>{const l=(by[d]||[]).sort((a,b)=>String(a.time||'99').localeCompare(String(b.time||'99')));
-    return `<div class="day"><h4>${fmtD(d,{weekday:'long',day:'numeric',month:'long'})}</h4>${l.length?l.map(i=>`<div class="item${i.done?' done':''}"><button class="chk" data-idone="${esc(i.id)}" aria-pressed="${!!i.done}">${i.done?'✓':''}</button><span class="tm">${esc(i.time||'')}</span><span class="tx">${esc(i.text)}${i.lat!=null?` · <a href="${mapsLink(i.lat,i.lon,i.text)}" target="_blank" rel="noopener">${t.how}</a>`:''}</span><button class="x" data-idel="${esc(i.id)}" aria-label="×">×</button></div>`).join(''):`<p class="mut" style="margin:0 0 4px">${t.noItems}</p>`}</div>`}).join('')
+    return `<div class="day"><h4>${d?fmtD(d,{weekday:'long',day:'numeric',month:'long'}):t.ideasH}</h4>${l.length?l.map(i=>`<div class="item${i.done?' done':''}"><button class="chk" data-idone="${esc(i.id)}" aria-pressed="${!!i.done}">${i.done?'✓':''}</button><span class="tm">${esc(i.time||'')}</span><span class="tx">${esc(i.text)}${i.lat!=null?` · <a href="${mapsLink(i.lat,i.lon,i.text)}" target="_blank" rel="noopener">${t.how}</a>`:''}</span><button class="x" data-idel="${esc(i.id)}" aria-label="×">×</button></div>`).join(''):`<p class="mut" style="margin:0 0 4px">${t.noItems}</p>`}</div>`}).join('')
   +(pl.length?`<div class="sec">${t.savedPlaces}</div>${pl.map(p=>`<div class="place"><span class="ic">${CATI[p.cat]||'📍'}</span><span class="tx"><b>${esc(p.name)}</b><br><span class="mut">${esc(T().cats[p.cat]||'')}</span></span><button class="ghost" data-toplan="${esc(p.id)}">${t.toPlan}</button><button class="x" data-pdel="${esc(p.id)}" aria-label="×">×</button></div>`).join('')}`:'');
 }
 function itemSheet(pre){
-  const t=T(),days=tripDays(),td=today();openSheet('item');
+  const t=T(),days=trip.start?tripDays():[],td=today();openSheet('item');
   const def=days.includes(td)?td:days[0];
   $('#panel').innerHTML=`<div class="grab"></div><h3>${t.addItem}</h3>
   <form id="fItem" style="display:grid;gap:10px;margin-top:10px" autocomplete="off" ${pre?`data-lat="${pre.lat}" data-lon="${pre.lon}"`:''}>
-    <div class="row"><label class="lbl" style="flex:2">${t.day}<select id="idy">${days.map(d=>`<option value="${d}" ${d===def?'selected':''}>${fmtD(d,{weekday:'short',day:'numeric',month:'short'})}</option>`).join('')}</select></label><label class="lbl" style="flex:1">${t.time}<input id="itm" type="time"></label></div>
+    <div class="row">${days.length?`<label class="lbl" style="flex:2">${t.day}<select id="idy">${days.map(d=>`<option value="${d}" ${d===def?'selected':''}>${fmtD(d,{weekday:'short',day:'numeric',month:'short'})}</option>`).join('')}</select></label>`:'<input type="hidden" id="idy" value="">'}<label class="lbl" style="flex:1">${t.time}<input id="itm" type="time"></label></div>
     <input id="itx" maxlength="120" required placeholder="${esc(t.whatPh)}" value="${esc(pre?pre.name:'')}">
     <button class="btn">${t.save}</button><button type="button" class="ghost" data-close>${t.cancel}</button>
   </form>`;
@@ -1042,7 +1254,15 @@ document.addEventListener('click',async e=>{
     try{await deleteDoc(D('tg',id,'members',me));await deleteDoc(D('users',me,'tgroups',id));closeSheet();toast(t.left);location.hash=''}catch(err){console.error(err);toast(t.errSave)}return}
   if(b.hasAttribute('data-delgroup')){if(!await confirmBtn(b,t))return;const id=cur,code=group.code;
     try{closeSheet();stopSubs();await deleteDoc(D('tcodes',code)).catch(()=>{});await deleteDoc(D('tg',id));await deleteDoc(D('users',me,'tgroups',id)).catch(()=>{});toast(t.groupDeleted);cur=null;location.hash='';renderHome()}catch(err){console.error(err);toast(t.errSave)}return}
+  if(b.dataset.mmode){if(mapMode!==b.dataset.mmode){if(mapState&&mapState.stop)mapState.stop();mapMode=b.dataset.mmode;renderGroup(true)}return}
+  if(b.hasAttribute('data-film')){playFilm();return}
+  if(b.dataset.fans){b.disabled=true;answerFlag(b.dataset.fans);return}
+  if(b.hasAttribute('data-setprize')){prizeSheet();return}
+  if(b.hasAttribute('data-newseason')){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t.sure;return}try{await setDoc(D('tg',cur),{season:(group.season||1)+1},{merge:true});toast(t.saved)}catch(err){toast(t.errSave)}return}
+  if(b.hasAttribute('data-compass')){compassSheet();return}
   if(b.dataset.gtab){gtab=b.dataset.gtab;renderGroup(true);return}
+  if(b.dataset.zoom&&mapState&&mapState.mode==='globe'){const {proj,R}=mapState;mapState.stop();const s=proj.scale();
+    if(b.dataset.zoom==='reset'){proj.scale(R);globeRot=[10,-25];proj.rotate(globeRot)}else proj.scale(Math.max(R,Math.min(R*6,s*(b.dataset.zoom==='in'?1.6:.625))));mapState.redraw();return}
   if(b.dataset.zoom&&mapState){const{svg,zoom}=mapState;if(b.dataset.zoom==='reset')svg.transition().duration(300).call(zoom.transform,d3.zoomIdentity);else svg.transition().duration(250).call(zoom.scaleBy,b.dataset.zoom==='in'?2:.5);return}
   if(b.dataset.mark!==undefined){markCountry(b.dataset.cc,b.dataset.mark);return}
   if(b.dataset.addcp){cplaceSheet(b.dataset.addcp);return}
@@ -1063,6 +1283,8 @@ document.addEventListener('click',async e=>{
   if(b.hasAttribute('data-deltrip')){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t.sure;return}const id=$('#fTrip').dataset.id;closeSheet();try{await deleteDoc(D('tg',cur,'trips',id));toast(t.deleted);location.hash='g-'+cur}catch(err){toast(t.errSave)}return}
   if(b.dataset.ttab){ttab=b.dataset.ttab;renderTrip(true);return}
   if(b.hasAttribute('data-finish')){finishTrip(true);return}
+  if(b.hasAttribute('data-postcard')){postcardSheet();return}
+  if(b.hasAttribute('data-pcshare')){sharePostcard();return}
   if(b.hasAttribute('data-reopen')){finishTrip(false);return}
   if(b.hasAttribute('data-addess')){addEssentials();return}
   if(b.dataset.mkeep){const id=b.dataset.mkeep,p=mustCache&&mustCache.list&&mustCache.list.find(x=>x.id===id);if(!p)return;
@@ -1087,6 +1309,7 @@ document.addEventListener('input',e=>{
   const id=e.target.id;
   if(id==='pn'&&draftAv)paintProf();
   if(id==='csearch')countrySearch(e.target.value);
+  if(id==='pctx'){pcMsg=e.target.value;clearTimeout(pcTimer);pcTimer=setTimeout(drawPostcard,500)}
   if(id==='cq'){cpSel=null;clearTimeout(cpTimer);const v=e.target.value,cc=$('#fCp').dataset.cc;cpTimer=setTimeout(()=>cpSearch(v,cc),300)}
   if(id==='td'){geoSel=null;clearTimeout(geoTimer);const v=e.target.value;geoTimer=setTimeout(()=>geoSearch(v),300)}
 });
@@ -1100,6 +1323,7 @@ document.addEventListener('submit',async e=>{
   if(f.id==='fNew'){const v=$('#gn').value.trim();if(v)createGroup(v);return}
   if(f.id==='fJoin'){const v=$('#gc').value.trim().toUpperCase();if(v)joinGroup(v);return}
   if(f.id==='fTrip'){saveTrip(f);return}
+  if(f.id==='fPrize'){try{await setDoc(D('tg',cur),{prize:$('#pz').value.trim()},{merge:true});closeSheet();toast(t.saved)}catch(err){toast(t.errSave)}return}
   if(f.id==='fVisit'){const cc=f.dataset.cc,y=$('#vy').value.replace(/\D/g,'').slice(0,4),n=$('#vn').value.trim();
     try{if(!countries[cc]||countries[cc].s!=='v')await setDoc(D('tg',cur,'countries',cc),{id:cc,s:'v',by:me,at:Date.now()});
       if(y||n){const id=rid();await setDoc(D('tg',cur,'cvisits',id),{id,cc,year:y,note:n,by:me,at:Date.now()})}
