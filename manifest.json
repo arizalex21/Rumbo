@@ -1,0 +1,14 @@
+{
+  "name": "Rumbo",
+  "short_name": "Rumbo",
+  "description": "Viajes en grupo: mapa de países, itinerario, sitios cercanos, gastos, reservas y maleta.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071a26",
+  "theme_color": "#0b3954",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
