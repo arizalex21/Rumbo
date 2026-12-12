@@ -483,8 +483,8 @@ function paintMap(){
   const yf=$('#yf');if(yf){const ys=allYears();if(yearF&&!ys.includes(yearF))yearF='';yf.innerHTML=ys.length?`<button class="fc" data-yf="" aria-pressed="${!yearF}">${T().allYears}</button>${ys.map(y=>`<button class="fc" data-yf="${y}" aria-pressed="${yearF===y}">${y}</button>`).join('')}`:''}
   if(yearF){const ys=yearCountries(yearF);
     document.querySelectorAll('#mg path').forEach(p=>{const cc=p.dataset.cc;p.setAttribute('class',(ys.has(cc)?'v':'')+(openSel&&cc===openSel?' sel':''))});
-    const k=$('#kpis');if(k){const t=T(),np=Object.values(cplaces).filter(v=>v.year===yearF).length,nt=Object.values(trips).filter(x=>tripStatus(x)==='past'&&String(x.start).slice(0,4)===yearF).length;
-      k.innerHTML=`<div class="kpi v"><b>${ys.size}</b><span>${t.countriesK} · ${yearF}</span></div><div class="kpi"><b>${np}</b><span>${t.placesK}</span></div><div class="kpi"><b>${nt}</b><span>${t.tripsK}</span></div>`}
+    const k=$('#kpis');if(k){const t=T();
+      k.innerHTML=`<div class="kpi v" style="grid-column:span 2"><b>${ys.size}</b><span>${t.countriesK} · ${yearF}</span></div><div class="kpi"><b>${Math.round(ys.size/WORLD*100)}%</b><span>${t.ofWorld}</span></div>`}
     return;
   }
   document.querySelectorAll('#mg path').forEach(p=>{const cc=p.dataset.cc,s=countries[cc]&&countries[cc].s;p.setAttribute('class',(s==='v'?'v':s==='p'?'p':'')+(openSel&&cc===openSel?' sel':''))});
