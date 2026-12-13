@@ -47,6 +47,22 @@ a{color:var(--acc)}
 .code{background:#fff2;color:#fff;padding:0 12px;font-weight:700;letter-spacing:.12em}
 
 .home{display:grid;gap:14px;margin-top:22px}
+.intro{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;justify-content:space-between;color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#1b2a6b 0%,#5e2c74 45%,#d1495b 78%,#f79256 100%)}
+.intro.on{display:flex}
+.intro>*{position:relative}
+.intro .fc{background:#fff2;border-color:#fff4;color:#fff}
+.intro .fc[aria-pressed=true]{background:#fff;color:#1b2a6b}
+.itop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.iskip{color:#fffc;font-weight:700;padding:0 8px;background:none;border:0}
+.islide{text-align:center;max-width:420px;margin:0 auto;display:grid;gap:14px;justify-items:center}
+.iicon{font-size:96px;line-height:1;filter:drop-shadow(0 6px 16px #0006)}
+.islide h2{font-size:clamp(34px,10vw,52px);text-shadow:0 3px 14px #1b2a6b99;margin:0}
+.islide p{font-size:18px;line-height:1.5;margin:0;opacity:.95}
+.ibot{display:grid;gap:16px;max-width:420px;width:100%;margin:0 auto}
+.idots{display:flex;gap:8px;justify-content:center}
+.idots i{width:9px;height:9px;border-radius:50%;background:#fff5}
+.idots i.on{background:#fbd1a2;width:26px;border-radius:9px}
+.intro .btn{min-height:54px;font-size:18px;background:#fff;color:#1b2a6b;width:100%}
 .topbtns{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;display:flex;gap:8px;z-index:2}
 .helpq{width:42px;height:42px;min-height:42px;border-radius:50%;border:2px solid #fff;background:#0007;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .live{display:block;width:100%;text-align:center;font-size:14px;color:var(--mut);min-height:20px;padding:0;background:none;border:0}
@@ -266,7 +282,7 @@ let LANG='es';
 try{const s=localStorage.getItem('cine_lang');LANG=['es','en','eu'].includes(s)?s:(/^eu/i.test(navigator.language)?'eu':/^en/i.test(navigator.language)?'en':'es')}catch(e){}
 const LOC={es:'es-ES',en:'en-GB',eu:'eu-ES'};
 const L={
-es:{shareApp:'Compartir la app',shareMsg:'🧭 Mira Rumbo: un mapa del mundo en grupo con todos los sitios que hemos visitado, los viajes que planeamos, juego de banderas y quiz 🌍 Gratis y sin registrarte',shareCopied:'Enlace copiado',ownerOn:'Modo dueño activado',ownerOff:'Modo dueño desactivado',adminH:'Panel de dueño',usersK:'Usuarios',onlineK:'Conectados',groupsK:'Grupos',membersK:'personas',groupN:n=>`Grupo ${n}`,activeNow:'activo ahora',legend:'🟢 ahora · 🟡 últimas 24 h · 🔴 hace más de 24 h',liveUsers:n=>`${n} ${n===1?'persona usa':'personas usan'} Rumbo`,liveGroups:n=>`${n} ${n===1?'grupo':'grupos'}`,liveOn:n=>`${n} ${n===1?'conectada':'conectadas'} ahora`,yourId:'Tu ID de dueño',copyId:'Copiar',idCopied:'ID copiado',idTip:'Pasa este ID a Claude para ponerlo en las reglas de Firebase y poder ver los grupos.',errLoadA:'Faltan las reglas de Firebase con tu ID de Rumbo.',noGroupsA:'Aún no hay grupos.',loadingA:'Cargando…',closeA:'Cerrar',heroSub:'Viajes en grupo: el mapa de todo lo que habéis recorrido, lo que os queda y vuestros planes.',
+es:{intro:[{i:'🗺️',h:'Vuestro mapa del mundo',p:'Crea un grupo con tus amigos, tu pareja o tu familia y pintad juntos los países, regiones y ciudades que habéis pisado. En mapa o en globo 3D.'},{i:'✈️',h:'Planead cada viaje',p:'Fechas, sitios que ver, reservas, gastos y cosas por hacer. Todo compartido, para que nadie pierda nada.'},{i:'🚩',h:'Jugad mientras viajáis',p:'Una bandera nueva cada día y un quiz de cada país, con ruleta de retos para quien menos acierte.'},{i:'🧭',h:'Brújula y postal',p:'Una brújula que apunta a vuestro destino y postales de vuestros viajes para compartir.'},{i:'📲',h:'Empieza en un minuto',p:'Pon tu nombre, crea un grupo y comparte el código. Gratis, sin anuncios y sin registrarte.'}],introNext:'Siguiente',introGo:'Empezar',introSkip:'Saltar',howWorks:'¿Cómo funciona?',shareApp:'Compartir la app',shareMsg:'🧭 Mira Rumbo: un mapa del mundo en grupo con todos los sitios que hemos visitado, los viajes que planeamos, juego de banderas y quiz 🌍 Gratis y sin registrarte',shareCopied:'Enlace copiado',ownerOn:'Modo dueño activado',ownerOff:'Modo dueño desactivado',adminH:'Panel de dueño',usersK:'Usuarios',onlineK:'Conectados',groupsK:'Grupos',membersK:'personas',groupN:n=>`Grupo ${n}`,activeNow:'activo ahora',legend:'🟢 ahora · 🟡 últimas 24 h · 🔴 hace más de 24 h',liveUsers:n=>`${n} ${n===1?'persona usa':'personas usan'} Rumbo`,liveGroups:n=>`${n} ${n===1?'grupo':'grupos'}`,liveOn:n=>`${n} ${n===1?'conectada':'conectadas'} ahora`,yourId:'Tu ID de dueño',copyId:'Copiar',idCopied:'ID copiado',idTip:'Pasa este ID a Claude para ponerlo en las reglas de Firebase y poder ver los grupos.',errLoadA:'Faltan las reglas de Firebase con tu ID de Rumbo.',noGroupsA:'Aún no hay grupos.',loadingA:'Cargando…',closeA:'Cerrar',heroSub:'Viajes en grupo: el mapa de todo lo que habéis recorrido, lo que os queda y vuestros planes.',
  installB:'Instálala primero:',installIOS:'toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>.',installOther:'abre el menú del navegador y elige <b>Instalar app</b>.',installAfter:' Después ábrela desde el icono: en iPhone, la app instalada y Safari no comparten tu sesión.',
  yourGroups:'Tus grupos',whatName:'¿Cómo te llamas?',namePh:'Tu nombre o apodo',createGroup:'Crear un grupo',groupPh:'Ej: Los mochileros',create:'Crear',joinCode:'Unirme con código',codePh:'Código de 6 letras',enter:'Entrar',yourProfile:'Tu perfil',edit:'Editar ›',language:'Idioma',
  nameFirst:'Pon tu nombre primero',errCreate:'No se pudo crear el grupo',searching:'Buscando…',noCode:'No hay ningún grupo con ese código.',errJoin:'No se pudo entrar. Prueba otra vez.',
@@ -287,7 +303,7 @@ es:{shareApp:'Compartir la app',shareMsg:'🧭 Mira Rumbo: un mapa del mundo en 
  choosePhoto:'Elegir foto',removePhoto:'Quitar foto',orPick:'O elige un dibujo',color:'Color',profSaved:'Perfil guardado',errPhoto:'No se pudo leer la foto',
  authErr:c=>`No se pudo iniciar sesión (${c}). Revisa la conexión y vuelve a abrir la app.`,slowConn:'Está tardando en conectar… revisa la conexión.',
  footer:'Mapas © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Tiempo: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Fronteras: Natural Earth.'},
-en:{shareApp:'Share the app',shareMsg:'🧭 Check out Rumbo: a shared world map with every place we’ve been, the trips we’re planning, a flag game and a quiz 🌍 Free, no sign-up',shareCopied:'Link copied',ownerOn:'Owner mode on',ownerOff:'Owner mode off',adminH:'Owner panel',usersK:'Users',onlineK:'Online',groupsK:'Groups',membersK:'people',groupN:n=>`Group ${n}`,activeNow:'active now',legend:'🟢 now · 🟡 last 24 h · 🔴 over 24 h ago',liveUsers:n=>`${n} ${n===1?'person uses':'people use'} Rumbo`,liveGroups:n=>`${n} ${n===1?'group':'groups'}`,liveOn:n=>`${n} online now`,yourId:'Your owner ID',copyId:'Copy',idCopied:'ID copied',idTip:'Give this ID to Claude to add it to the Firebase rules so you can see the groups.',errLoadA:'The Firebase rules need your Rumbo ID.',noGroupsA:'No groups yet.',loadingA:'Loading…',closeA:'Close',heroSub:'Group travel: a map of everywhere you’ve been, everywhere you want to go, and your plans.',
+en:{intro:[{i:'🗺️',h:'Your map of the world',p:'Create a group with friends, your partner or family and colour in together the countries, regions and cities you’ve been to. On a map or a 3D globe.'},{i:'✈️',h:'Plan every trip',p:'Dates, places to see, bookings, expenses and to-dos. All shared, so nobody misses a thing.'},{i:'🚩',h:'Play while you travel',p:'A new flag every day and a quiz for every country, with a dare wheel for whoever scores lowest.'},{i:'🧭',h:'Compass and postcard',p:'A compass that points to your destination, and postcards of your trips to share.'},{i:'📲',h:'Start in a minute',p:'Enter your name, create a group and share the code. Free, no ads, no sign-up.'}],introNext:'Next',introGo:'Get started',introSkip:'Skip',howWorks:'How does it work?',shareApp:'Share the app',shareMsg:'🧭 Check out Rumbo: a shared world map with every place we’ve been, the trips we’re planning, a flag game and a quiz 🌍 Free, no sign-up',shareCopied:'Link copied',ownerOn:'Owner mode on',ownerOff:'Owner mode off',adminH:'Owner panel',usersK:'Users',onlineK:'Online',groupsK:'Groups',membersK:'people',groupN:n=>`Group ${n}`,activeNow:'active now',legend:'🟢 now · 🟡 last 24 h · 🔴 over 24 h ago',liveUsers:n=>`${n} ${n===1?'person uses':'people use'} Rumbo`,liveGroups:n=>`${n} ${n===1?'group':'groups'}`,liveOn:n=>`${n} online now`,yourId:'Your owner ID',copyId:'Copy',idCopied:'ID copied',idTip:'Give this ID to Claude to add it to the Firebase rules so you can see the groups.',errLoadA:'The Firebase rules need your Rumbo ID.',noGroupsA:'No groups yet.',loadingA:'Loading…',closeA:'Close',heroSub:'Group travel: a map of everywhere you’ve been, everywhere you want to go, and your plans.',
  installB:'Install it first:',installIOS:'tap <b>Share</b> and then <b>Add to Home Screen</b>.',installOther:'open the browser menu and choose <b>Install app</b>.',installAfter:' Then open it from the icon: on iPhone, the installed app and Safari don’t share your session.',
  yourGroups:'Your groups',whatName:'What’s your name?',namePh:'Your name or nickname',createGroup:'Create a group',groupPh:'E.g. The backpackers',create:'Create',joinCode:'Join with a code',codePh:'6-letter code',enter:'Join',yourProfile:'Your profile',edit:'Edit ›',language:'Language',
  nameFirst:'Enter your name first',errCreate:'Couldn’t create the group',searching:'Searching…',noCode:'No group has that code.',errJoin:'Couldn’t join. Try again.',
@@ -308,7 +324,7 @@ en:{shareApp:'Share the app',shareMsg:'🧭 Check out Rumbo: a shared world map 
  choosePhoto:'Choose photo',removePhoto:'Remove photo',orPick:'Or pick a drawing',color:'Colour',profSaved:'Profile saved',errPhoto:'Couldn’t read the photo',
  authErr:c=>`Couldn’t sign in (${c}). Check your connection and reopen the app.`,slowConn:'Taking a while to connect… check your connection.',
  footer:'Maps © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Weather: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Borders: Natural Earth.'},
-eu:{shareApp:'Partekatu aplikazioa',shareMsg:'🧭 Begiratu Rumbo: munduko mapa taldean, bisitatutako leku guztiekin, planifikatzen ari garen bidaiekin, bandera-jokoarekin eta galdetegiarekin 🌍 Doan eta erregistratu gabe',shareCopied:'Esteka kopiatuta',ownerOn:'Jabe modua aktibatuta',ownerOff:'Jabe modua desaktibatuta',adminH:'Jabearen panela',usersK:'Erabiltzaileak',onlineK:'Konektatuta',groupsK:'Taldeak',membersK:'pertsona',groupN:n=>`${n}. taldea`,activeNow:'orain aktibo',legend:'🟢 orain · 🟡 azken 24 h · 🔴 duela 24 h baino gehiago',liveUsers:n=>`${n} pertsonak erabiltzen dute Rumbo`,liveGroups:n=>`${n} talde`,liveOn:n=>`${n} konektatuta orain`,yourId:'Zure jabe-IDa',copyId:'Kopiatu',idCopied:'IDa kopiatuta',idTip:'Eman ID hau Claude-ri Firebaseko arauetan jartzeko eta taldeak ikusteko.',errLoadA:'Firebaseko arauek zure Rumbo IDa behar dute.',noGroupsA:'Oraindik ez dago talderik.',loadingA:'Kargatzen…',closeA:'Itxi',heroSub:'Bidaiak taldean: ibilitako guztiaren mapa, falta zaizuena eta zuen planak.',
+eu:{intro:[{i:'🗺️',h:'Zuen munduko mapa',p:'Sortu talde bat lagunekin, bikotearekin edo familiarekin eta margotu elkarrekin zapaldu dituzuen herrialde, eskualde eta hiriak. Mapan edo 3D globoan.'},{i:'✈️',h:'Planifikatu bidaia bakoitza',p:'Datak, ikusteko lekuak, erreserbak, gastuak eta egitekoak. Dena partekatuta, inork ezer gal ez dezan.'},{i:'🚩',h:'Jolastu bidaiatzen duzuen bitartean',p:'Egunero bandera berri bat eta herrialde bakoitzeko galdetegia, asmatze gutxien dituenarentzat erronken erruletarekin.'},{i:'🧭',h:'Iparrorratza eta postala',p:'Zuen helmugara seinalatzen duen iparrorratza, eta zuen bidaien postalak partekatzeko.'},{i:'📲',h:'Hasi minutu batean',p:'Idatzi zure izena, sortu talde bat eta partekatu kodea. Doan, iragarkirik gabe eta erregistratu gabe.'}],introNext:'Hurrengoa',introGo:'Hasi',introSkip:'Saltatu',howWorks:'Nola funtzionatzen du?',shareApp:'Partekatu aplikazioa',shareMsg:'🧭 Begiratu Rumbo: munduko mapa taldean, bisitatutako leku guztiekin, planifikatzen ari garen bidaiekin, bandera-jokoarekin eta galdetegiarekin 🌍 Doan eta erregistratu gabe',shareCopied:'Esteka kopiatuta',ownerOn:'Jabe modua aktibatuta',ownerOff:'Jabe modua desaktibatuta',adminH:'Jabearen panela',usersK:'Erabiltzaileak',onlineK:'Konektatuta',groupsK:'Taldeak',membersK:'pertsona',groupN:n=>`${n}. taldea`,activeNow:'orain aktibo',legend:'🟢 orain · 🟡 azken 24 h · 🔴 duela 24 h baino gehiago',liveUsers:n=>`${n} pertsonak erabiltzen dute Rumbo`,liveGroups:n=>`${n} talde`,liveOn:n=>`${n} konektatuta orain`,yourId:'Zure jabe-IDa',copyId:'Kopiatu',idCopied:'IDa kopiatuta',idTip:'Eman ID hau Claude-ri Firebaseko arauetan jartzeko eta taldeak ikusteko.',errLoadA:'Firebaseko arauek zure Rumbo IDa behar dute.',noGroupsA:'Oraindik ez dago talderik.',loadingA:'Kargatzen…',closeA:'Itxi',heroSub:'Bidaiak taldean: ibilitako guztiaren mapa, falta zaizuena eta zuen planak.',
  installB:'Instalatu lehenik:',installIOS:'sakatu <b>Partekatu</b> eta gero <b>Gehitu hasierako pantailan</b>.',installOther:'ireki nabigatzailearen menua eta aukeratu <b>Instalatu aplikazioa</b>.',installAfter:' Gero, ireki ikonotik: iPhonen, instalatutako aplikazioak eta Safarik ez dute saioa partekatzen.',
  yourGroups:'Zure taldeak',whatName:'Nola duzu izena?',namePh:'Zure izena edo ezizena',createGroup:'Sortu talde bat',groupPh:'Adib.: Motxiladunak',create:'Sortu',joinCode:'Batu kode batekin',codePh:'6 letrako kodea',enter:'Sartu',yourProfile:'Zure profila',edit:'Editatu ›',language:'Hizkuntza',
  nameFirst:'Idatzi zure izena lehenik',errCreate:'Ezin izan da taldea sortu',searching:'Bilatzen…',noCode:'Ez dago kode hori duen talderik.',errJoin:'Ezin izan da sartu. Saiatu berriro.',
@@ -424,7 +440,7 @@ async function saveProfile(){
 }
 async function setLang(l){
   if(!L[l])return;LANG=l;try{localStorage.setItem('cine_lang',l)}catch(e){}
-  applyStatic();
+  applyStatic();if($('#intro.on'))paintIntro();
   if(sheetKind==='prof'){const n=$('#pn').value,d={...draftAv};profileSheet();$('#pn').value=n;draftAv=d;paintProf()}
   await loadCountryNames();rerender(true);
 }
@@ -442,7 +458,7 @@ function closeSheet(){if(compassOff){compassOff();compassOff=null}sheetKind=null
 const standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function renderHome(){
-  const t=T();heroHeader(t.heroSub);$('#top').insertAdjacentHTML('beforeend',`<div class="topbtns"><button class="helpq" data-shareapp aria-label="${esc(t.shareApp)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></button></div>`);
+  const t=T();heroHeader(t.heroSub);$('#top').insertAdjacentHTML('beforeend',`<div class="topbtns"><button class="helpq" data-shareapp aria-label="${esc(t.shareApp)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></button><button class="helpq" data-intro aria-label="${esc(t.howWorks)}" style="font-size:22px;font-weight:700">?</button></div>`);
   const tip=!standalone()?`<div class="install"><b>${t.installB}</b> ${isIOS()?t.installIOS:t.installOther}${t.installAfter}</div>`:'';
   $('#app').innerHTML=`<div class="home"><button class="live" id="live" data-radmin>${liveHtml()}</button>${langPick()}${tip}
     ${groups.length?`<div><div class="sec">${t.yourGroups}</div><div class="glist">${groups.map(g=>`<button data-g="${esc(g.id)}"><span class="gico" style="background:${avc(g.name)}">${ini(g.name)}</span><span class="disp">${esc(g.name)}</span><span class="mut">›</span></button>`).join('')}</div></div>`:''}
@@ -1521,6 +1537,24 @@ document.addEventListener('click',async e=>{
     try{if(navigator.share){await navigator.share({title:'Rumbo',text:t.shareMsg,url});return}}catch(err){if(err&&err.name==='AbortError')return}
     try{await navigator.clipboard.writeText(t.shareMsg+' 👉 '+url);toast(t.shareCopied)}catch(err){toast(url)}}
 });
+
+/* ---------- bienvenida ---------- */
+let introI=0,introX=null;
+function showIntro(){let el=$('#intro');if(!el){el=document.createElement('div');el.id='intro';el.className='intro';document.body.appendChild(el)}introI=0;el.classList.add('on');paintIntro()}
+function paintIntro(){
+  const t=T(),el=$('#intro');if(!el)return;const s=t.intro,last=introI===s.length-1,x=s[introI];
+  el.innerHTML=`<div class="itop"><div class="lpick">${LANGS.map(([c,n])=>`<button type="button" class="fc" data-lang="${c}" aria-pressed="${LANG===c}">${n}</button>`).join('')}</div>${last?'':`<button class="iskip" data-introend>${t.introSkip}</button>`}</div>
+  <div class="islide"><div class="iicon">${x.i}</div><h2 class="disp">${esc(x.h)}</h2><p>${esc(x.p)}</p></div>
+  <div class="ibot"><div class="idots">${s.map((_,i)=>`<i class="${i===introI?'on':''}"></i>`).join('')}</div><button class="btn" data-${last?'introend':'intronext'}>${last?t.introGo:t.introNext}</button></div>`;
+}
+function endIntro(){try{localStorage.setItem('rumbo_intro','1')}catch(e){}const el=$('#intro');if(el)el.classList.remove('on')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-intronext],[data-introend],[data-intro]');if(!b)return;
+  if(b.hasAttribute('data-intro')){showIntro();return}
+  if(b.hasAttribute('data-intronext')){introI=Math.min(introI+1,T().intro.length-1);paintIntro();return}
+  endIntro()});
+document.addEventListener('touchstart',e=>{if(e.target.closest('#intro.on'))introX=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(introX==null)return;const dx=e.changedTouches[0].clientX-introX;introX=null;if(Math.abs(dx)<50)return;introI=Math.max(0,Math.min(T().intro.length-1,introI+(dx<0?1:-1)));paintIntro()},{passive:true});
+try{if(!localStorage.getItem('rumbo_intro'))showIntro()}catch(e){}
 let groupsUnsub=null,authErr=false;
 onAuthStateChanged(auth,u=>{
   if(!u){signInAnonymously(auth).catch(e=>{console.error(e);authErr=true;heroHeader(T().authErr(e&&e.code||'error'))});return}
@@ -1533,7 +1567,7 @@ onAuthStateChanged(auth,u=>{
   },e=>{console.error(e);if(!ready){ready=true;route()}});
 });
 setTimeout(()=>{if(!ready&&!authErr)heroHeader(T().slowConn)},10000);
-const APP_V='202612132155';
+const APP_V='202612132200';
 async function checkUpdate(){
   try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});if(!r.ok)return;const txt=await r.text();const m=txt.match(/const APP_V='(\d+)'/);
     if(m&&m[1]!==APP_V){const k='rumbo_upd_'+m[1];let tried=false;try{tried=sessionStorage.getItem(k)}catch(e){}if(tried)return;try{sessionStorage.setItem(k,'1')}catch(e){}
