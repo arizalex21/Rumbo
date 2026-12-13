@@ -1474,6 +1474,7 @@ async function loadLive(){
     let users=0;try{users=(await getCountFromServer(C('tpresence'))).data().count}catch(e){}
     let on=null;try{on=(await getCountFromServer(query(C('tpresence'),where('t','>',Date.now()-ONLINE_MS)))).data().count}catch(e){}
     let gn=null;try{gn=(await getCountFromServer(C('tg'))).data().count}catch(e){}
+    try{const ids=new Set();const gs=await getDocs(C('tg'));const ps=[];gs.forEach(d=>ps.push(getDocs(C('tg',d.id,'members')).then(ms=>ms.forEach(m=>ids.add(m.id))).catch(()=>{})));await Promise.all(ps);users=Math.max(users,ids.size)}catch(e){}
     liveData={users:Math.max(users,1),on,groups:gn};const el=$('#live');if(el)el.innerHTML=liveHtml();
   }catch(e){}
 }
@@ -1532,7 +1533,7 @@ onAuthStateChanged(auth,u=>{
   },e=>{console.error(e);if(!ready){ready=true;route()}});
 });
 setTimeout(()=>{if(!ready&&!authErr)heroHeader(T().slowConn)},10000);
-const APP_V='202612132150';
+const APP_V='202612132155';
 async function checkUpdate(){
   try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});if(!r.ok)return;const txt=await r.text();const m=txt.match(/const APP_V='(\d+)'/);
     if(m&&m[1]!==APP_V){const k='rumbo_upd_'+m[1];let tried=false;try{tried=sessionStorage.getItem(k)}catch(e){}if(tried)return;try{sessionStorage.setItem(k,'1')}catch(e){}
